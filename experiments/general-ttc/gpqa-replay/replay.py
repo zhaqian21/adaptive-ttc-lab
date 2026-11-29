@@ -49,6 +49,20 @@ def rank(candidates, rule):
     return max(range(len(candidates)), key=key)
 
 
+def candidate_outcome(row, candidates, index, count, route):
+    visited = candidates[:count]
+    prediction = candidates[index]["answer"] if index is not None else None
+    return {
+        "prediction": prediction, "selected_cot_id": candidates[index]["cot_id"] if index is not None else None,
+        "correct": prediction == row["gold"], "route": route,
+        "generation_calls": count,
+        "generation_input_tokens": sum(c["generation_input_tokens"] for c in visited),
+        "generation_output_tokens": sum(c["generation_output_tokens"] for c in visited),
+        "prm_calls": sum(c["prm_calls"] for c in visited) if route == "prm" else 0,
+        "prm_input_tokens": sum(c["prm_input_tokens"] for c in visited) if route == "prm" else 0,
+    }
+
+
 def replay_question(row, candidates, gate):
     answers = [candidate["answer"] for candidate in candidates]
     early = len(candidates) >= 5 and bool(answers[0]) and answers[:5] == [answers[0]] * 5
@@ -61,31 +75,21 @@ def replay_question(row, candidates, gate):
     ranked = {rule: rank(candidates, rule) for rule in ("mean", "min", "lowest-two")}
     majority_index = answers.index(majority) if majority else None
 
-    def outcome(index, count, score_with_prm, route):
-        visited = candidates[:count]
-        prediction = answers[index] if index is not None else None
-        return {
-            "prediction": prediction, "selected_cot_id": candidates[index]["cot_id"] if index is not None else None,
-            "correct": prediction == row["gold"], "route": route,
-            "generation_calls": count,
-            "generation_input_tokens": sum(c["generation_input_tokens"] for c in visited),
-            "generation_output_tokens": sum(c["generation_output_tokens"] for c in visited),
-            "prm_calls": sum(c["prm_calls"] for c in visited) if score_with_prm else 0,
-            "prm_input_tokens": sum(c["prm_input_tokens"] for c in visited) if score_with_prm else 0,
-        }
+    def outcome(index, count, route):
+        return candidate_outcome(row, candidates, index, count, route)
 
     outcomes = {
-        "fixed-mean": outcome(ranked["mean"], len(candidates), True, "prm"),
-        "fixed-min": outcome(ranked["min"], len(candidates), True, "prm"),
+        "fixed-mean": outcome(ranked["mean"], len(candidates), "prm"),
+        "fixed-min": outcome(ranked["min"], len(candidates), "prm"),
     }
     if early:
-        outcomes.update({arm: outcome(0, 5, False, "agreement") for arm in ARMS if arm.startswith("stop5-")})
+        outcomes.update({arm: outcome(0, 5, "agreement") for arm in ARMS if arm.startswith("stop5-")})
     else:
         for rule in ("mean", "min", "lowest-two"):
-            outcomes["stop5-" + rule] = outcome(ranked[rule], generated, True, "prm")
-        outcomes["stop5-vote"] = outcome(majority_index, generated, False, "vote")
+            outcomes["stop5-" + rule] = outcome(ranked[rule], generated, "prm")
+        outcomes["stop5-vote"] = outcome(majority_index, generated, "vote")
         selected, route = (majority_index, "vote") if use_vote else (ranked["min"], "prm")
-        outcomes["stop5-gate-min"] = outcome(selected, generated, not use_vote, route)
+        outcomes["stop5-gate-min"] = outcome(selected, generated, route)
     return {
         "task_id": row["task_id"], "gold": row["gold"], "category": row["category"],
         "early_stopped": early, "vote_counts": dict(votes), "leading_votes": highest, "vote_margin": margin,
