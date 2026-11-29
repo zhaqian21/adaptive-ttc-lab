@@ -106,7 +106,7 @@ def replay_row(source):
     }
 
 
-def replay_pair(pair, base_url, checksums, expected):
+def audited_replay(pair, base_url, checksums, expected, replay_question):
     name, _, folder = pair
     paths = {f"{folder}/{filename}" for filename in ("config.json", "summary.json")}
     shards = sorted(
@@ -133,7 +133,7 @@ def replay_pair(pair, base_url, checksums, expected):
             with gzip.GzipFile(fileobj=io.BytesIO(files[shard])) as handle:
                 for line in handle:
                     source = json.loads(line)
-                    rows.append(replay_row(source))
+                    rows.append(replay_question(source))
                     yield source
 
     with TemporaryDirectory(prefix="e2-baseline-audit-") as temporary:
@@ -142,6 +142,12 @@ def replay_pair(pair, base_url, checksums, expected):
             (run / filename).write_bytes(files[f"{folder}/{filename}"])
         observed, correctness = audit(run, "k10-mean", originals(), expected, load(run / "config.json"))
 
+    return rows, observed, correctness, {path: checksums[path] for path in sorted(paths)}
+
+
+def replay_pair(pair, base_url, checksums, expected):
+    name, _, _ = pair
+    rows, observed, correctness, used = audited_replay(pair, base_url, checksums, expected, replay_row)
     comparisons = []
     for arm in REPLAY_LABELS:
         outcomes = [row["outcomes"][arm] for row in rows]
@@ -165,7 +171,7 @@ def replay_pair(pair, base_url, checksums, expected):
 
     if any(comparisons[0][key] != observed[key] for key in (*FIELDS, "total_tokens", "accuracy")):
         raise ValueError(f"Replay could not reproduce archived baseline totals for {name}")
-    return rows, comparisons, {path: checksums[path] for path in sorted(paths)}
+    return rows, comparisons, used
 
 
 def write_report(path, comparisons):
@@ -209,7 +215,7 @@ def write_report(path, comparisons):
     path.write_bytes("\n".join(lines).encode("utf-8"))
 
 
-def run(output):
+def load_sources():
     frozen_url = (
         f"{RAW}/{ARCHIVES[TRANSFER][1]}/experiments/general-ttc/results/mmlu-pro-1400/mmlu-pro-1400.json.gz"
     )
@@ -227,6 +233,11 @@ def run(output):
             "checksum_manifest_sha256": sha256(manifest), "files": {},
         }
 
+    return expected, archives, sources
+
+
+def run(output):
+    expected, archives, sources = load_sources()
     with ThreadPoolExecutor(max_workers=len(PAIRS)) as executor:
         jobs = [executor.submit(replay_pair, pair, *archives[pair[1]], expected) for pair in PAIRS]
         results = [job.result() for job in jobs]
