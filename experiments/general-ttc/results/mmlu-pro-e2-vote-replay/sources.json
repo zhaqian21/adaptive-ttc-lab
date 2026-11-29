@@ -1,0 +1,37 @@
+{
+  "mmlu-pro-e2-online": {
+    "archive_url": "https://raw.githubusercontent.com/zhaqian21/adaptive-ttc-lab/275f76459db89fab7ceca84b46d8f0373d224513/experiments/general-ttc/results/mmlu-pro-e2-online/",
+    "commit": "275f76459db89fab7ceca84b46d8f0373d224513",
+    "files": {
+      "runs/stop5-min/config.json": "b383e8dfbcf25bbf5d48cbf13256abd9d0456dd312153f7f2eba00e3132217b1",
+      "runs/stop5-min/predictions.jsonl.gz": "1e3c8773d54e4ed1c4b4b1f4f261bc630bc23fe11585411f6946d81f23e07022",
+      "runs/stop5-min/summary.json": "56a39e543699ca4328b9ec4a6023a99d4b8a9d46f8f256181804869431268a50"
+    },
+    "pull_request": 46
+  },
+  "mmlu-pro-e2-transfer": {
+    "archive_url": "https://raw.githubusercontent.com/zhaqian21/adaptive-ttc-lab/2ab98836aef79ada63fdf6d327ac1622648205d8/experiments/general-ttc/results/mmlu-pro-e2-transfer/",
+    "commit": "2ab98836aef79ada63fdf6d327ac1622648205d8",
+    "files": {
+      "runs/llama-dprm/stop5-min/config.json": "33933a28bb4e061da4ae0bd7c435bca099f67439e81d49918e6553cf4870fa5b",
+      "runs/llama-dprm/stop5-min/predictions-01.jsonl.gz": "7a21d1bb6c1dd1ae4bb2074680a7ac74f7f5729ad2a47117e6523a4c8673d39f",
+      "runs/llama-dprm/stop5-min/predictions-02.jsonl.gz": "68a8ddb4202d8cde245edd21124499dcf8a779bf68726f671c05da604b4d2ec2",
+      "runs/llama-dprm/stop5-min/predictions-03.jsonl.gz": "6dd84f57e5539a7772d7e64bdb2c4a93c5476830ed1390e635f52dc1886a9e49",
+      "runs/llama-dprm/stop5-min/predictions-04.jsonl.gz": "f090ebf2a57203ae6ae8a74a21993d75408943c3894de4d9228c44534f69128f",
+      "runs/llama-dprm/stop5-min/summary.json": "7f2c020b0a93a5db3c3689f7f64e5175b560cab4ea4f7b24a750de308ac97545",
+      "runs/llama-versa/stop5-min/config.json": "6167e519de172c4b60709c7876412fb2467a0a4e47652f7d7dae394c6129023b",
+      "runs/llama-versa/stop5-min/predictions-01.jsonl.gz": "052afc4903fc16786bd5469cae4e41aa3f7a0f82f517763690e21701ad13dc09",
+      "runs/llama-versa/stop5-min/predictions-02.jsonl.gz": "3f209939d2b0ce9670f3b4be0d93429de6d0848f8fbf244bf58aaf50535de4f7",
+      "runs/llama-versa/stop5-min/predictions-03.jsonl.gz": "42bb9a2ec8b39812658d51d14ac35792188682a6cfc79b02d1a24854fca0220d",
+      "runs/llama-versa/stop5-min/predictions-04.jsonl.gz": "a17146f7f719082e8cdaf7e0449ab26c6ca4ba0a503fac429a702abe032fc03e",
+      "runs/llama-versa/stop5-min/summary.json": "834cfebdcc6469b19f82d721513d87208bc505d0e570eaa51e1aa993e5992979",
+      "runs/qwen-versa/stop5-min/config.json": "0b3e301a41ba8358ce5df1ed801878c0805fac478275bb85292f03a8ae2a0dd7",
+      "runs/qwen-versa/stop5-min/predictions-01.jsonl.gz": "b9dc7347c9d71b14c387403f80f9d6dedadafc5dca43f772b9e7ceaad6d8a2e8",
+      "runs/qwen-versa/stop5-min/predictions-02.jsonl.gz": "5cb3526b45a7b7e9c43b2eab89b370f8d731a0ab85d484c1da65a40b3e5d5355",
+      "runs/qwen-versa/stop5-min/predictions-03.jsonl.gz": "5547b2ace948c43b74d170e2ab51653564661c767e6df0a1d68f42a8d5176a00",
+      "runs/qwen-versa/stop5-min/predictions-04.jsonl.gz": "ebb6b7f7f4ab407ddf2f86134fba4011bc2fc6e0f007502e51f23bd1d5023509",
+      "runs/qwen-versa/stop5-min/summary.json": "11882492eddd1763cd80bc90f7c9b9dca44f64e8c2471f6c77766b09bf3a6b92"
+    },
+    "pull_request": 47
+  }
+}
