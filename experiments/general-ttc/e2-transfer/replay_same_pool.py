@@ -1,6 +1,7 @@
-"""Recompute four E2 policies using only each combination's fixed-K=10 baseline."""
+"""Recompute five E2 policies using only each combination's fixed-K=10 baseline."""
 
 import argparse
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import gzip
 import hashlib
@@ -23,6 +24,8 @@ REPO = "zhaqian21/adaptive-ttc-lab"
 RAW = f"https://raw.githubusercontent.com/{REPO}"
 ONLINE = "mmlu-pro-e2-online"
 TRANSFER = "mmlu-pro-e2-transfer"
+VOTE_ARM = "stop5-vote"
+REPLAY_LABELS = {**ARM_LABELS, VOTE_ARM: "五条一致早停＋多数票"}
 ARCHIVES = {
     ONLINE: (46, "275f76459db89fab7ceca84b46d8f0373d224513"),
     TRANSFER: (47, "2ab98836aef79ada63fdf6d327ac1622648205d8"),
@@ -74,6 +77,20 @@ def replay_row(source):
             "prm_calls": 0 if stop else source["prm_calls"],
         }
 
+    answers = [c.answer for c in candidates]
+    early = outcomes["stop5-mean"]
+    votes = Counter(a for a in answers[:early["generator_calls"]] if a)
+    # Counter preserves first appearance, so a tie favors the earliest tied answer.
+    majority = max(votes, key=votes.get, default=None)
+    outcomes[VOTE_ARM] = {
+        **early,
+        "prediction": majority,
+        "selected_candidate_index": answers.index(majority) if majority is not None else None,
+        "correct": majority == source["gold"],
+        "prm_input_tokens": 0,
+        "prm_calls": 0,
+    }
+
     baseline = outcomes["k10-mean"]
     if (baseline["selected_candidate_index"], baseline["prediction"]) != (source["selected"], source["prediction"]):
         raise ValueError(f"Replay did not reproduce archived choice: {source['task_id']}")
@@ -81,7 +98,8 @@ def replay_row(source):
         "task_id": source["task_id"],
         "category": source["category"],
         "gold": source["gold"],
-        "candidate_answers": [c.answer for c in candidates],
+        "candidate_answers": answers,
+        "majority_vote_counts": dict(votes),
         "candidate_mean_step_scores": [c.aggregate("mean") for c in candidates],
         "candidate_min_step_scores": [c.aggregate("min") for c in candidates],
         "outcomes": outcomes,
@@ -125,7 +143,7 @@ def replay_pair(pair, base_url, checksums, expected):
         observed, correctness = audit(run, "k10-mean", originals(), expected, load(run / "config.json"))
 
     comparisons = []
-    for arm in ARMS:
+    for arm in REPLAY_LABELS:
         outcomes = [row["outcomes"][arm] for row in rows]
         totals = {field: sum(outcome[field] for outcome in outcomes) for field in FIELDS}
         comparisons.append({
@@ -154,11 +172,13 @@ def write_report(path, comparisons):
     lines = [
         "# MMLU-Pro E2 同池消融",
         "",
-        "每个组合都用本轮固定 10 条＋平均步分的 1,400 题候选及原始 PRM 步分回放四种规则。",
+        "每个组合都用本轮固定 10 条＋平均步分的 1,400 题候选及原始 PRM 步分回放五种规则。",
         "Qwen + dPRM 取自 [PR #46](https://github.com/zhaqian21/adaptive-ttc-lab/pull/46)，"
         "其余组合取自 [PR #47](https://github.com/zhaqian21/adaptive-ttc-lab/pull/47)。",
         "若前五条均给出同一个有效答案，早停组返回该答案，其开销为前五条的生成输入和输出。"
-        "有分歧时保留全部十条和原 PRM 开销。两种步骤聚合规则均优先选有效答案。",
+        "有分歧时保留全部十条。平均和最低步分沿用原 PRM 开销，两种规则均优先选有效答案。",
+        "多数票按有效答案的出现次数选优，最高票数并列时取最先出现的并列答案。"
+        "若所有候选答案均为空，多数票返回空预测。多数票组全程零次 PRM 调用。",
         "总 token 包含生成输入、生成输出和 PRM 输入。成本是按归档请求回算的用量。",
         "",
         "| 组合 | 规则 | 正确率（答对题数） | 总 token | PRM 调用 |",
@@ -166,7 +186,7 @@ def write_report(path, comparisons):
     ]
     for row in comparisons:
         lines.append(
-            f"| {PAIR_LABELS[row['combination']]} | {ARM_LABELS[row['arm']]} | "
+            f"| {PAIR_LABELS[row['combination']]} | {REPLAY_LABELS[row['arm']]} | "
             f"{row['accuracy']:.2%}（{row['correct']}） | {row['total_tokens']:,} | {row['prm_calls']:,} |"
         )
     fence = chr(96) * 3
@@ -182,8 +202,8 @@ def write_report(path, comparisons):
         "- [sources.json](sources.json) 记录源 PR、固定提交、归档文件和 SHA-256。",
         "- [Qwen + VersaPRM](qwen-versa.jsonl.gz)、[Llama + VersaPRM](llama-versa.jsonl.gz)、"
         "[Qwen + dPRM](qwen-dprm.jsonl.gz)、[Llama + dPRM](llama-dprm.jsonl.gz)"
-        "各有 1,400 条逐题记录。每条包括十个候选答案、候选平均与最低步分，以及四种规则的预测和开销。"
-        "所选候选的索引从零开始。",
+        "各有 1,400 条逐题记录。每条包括十个候选答案、候选平均与最低步分、多数票票数，以及五种规则的预测和开销。"
+        "所选候选的索引从零开始。多数票记录胜出答案首次出现的索引，空预测的索引为空。",
         "- [SHA256SUMS](SHA256SUMS) 用于核对生成的交付文件。", "",
     ])
     path.write_bytes("\n".join(lines).encode("utf-8"))
