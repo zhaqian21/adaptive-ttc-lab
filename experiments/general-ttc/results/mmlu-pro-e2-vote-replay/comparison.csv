@@ -1,0 +1,5 @@
+pair,questions,early_stopped,generator_calls_both,generator_input_tokens_both,generator_output_tokens_both,minimum_step_correct,minimum_step_accuracy_pct,minimum_step_total_tokens,minimum_step_prm_calls,majority_correct,majority_accuracy_pct,majority_total_tokens,majority_prm_calls,majority_minus_minimum_step_correct,majority_flip_correct,majority_flip_incorrect,token_saving
+qwen-versa,1400,653,10735,2712450,2796390,872,62.2857,9321270,7470,814,58.1429,5508840,0,-58,43,101,3812430
+llama-versa,1400,395,12025,3143360,4874656,861,61.5000,14612014,10050,807,57.6429,8018016,0,-54,60,114,6593998
+qwen-dprm,1400,647,10765,2713900,2789726,904,64.5714,9554997,7530,808,57.7143,5503626,0,-96,39,135,4051371
+llama-dprm,1400,403,11985,3138520,4869377,891,63.6429,14963797,9970,796,56.8571,8007897,0,-95,71,166,6955900
