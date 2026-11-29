@@ -1,0 +1,85 @@
+{
+  "generation": {
+    "llama": {
+      "finish_reason_counts": {
+        "length": 422,
+        "stop": 1558
+      },
+      "invalid_answers": 493
+    },
+    "qwen": {
+      "finish_reason_counts": {
+        "length": 20,
+        "stop": 1960
+      },
+      "invalid_answers": 42
+    }
+  },
+  "mmlu_vote_gate_commit": "a7487998fe9115634771c6b675de080c6047b68a",
+  "mmlu_vote_gate_pr": 50,
+  "scorers": {
+    "dprm": {
+      "assets": {
+        "adapter": {
+          "repo": "dongboklee/dPRM-qwen",
+          "revision": "7fd33134e5b8ffd42da28532e20aca710d718859"
+        },
+        "base": {
+          "repo": "Qwen/Qwen3-8B",
+          "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+        },
+        "reference_revision": "65b3e8e17a91a8a85807cb85035bddfd256db861"
+      },
+      "batch_token_budget": 32768,
+      "dtype": "bfloat16",
+      "max_batch": 128,
+      "max_context": 12288,
+      "pools_sha256": {
+        "llama": "9ea1ef8e11b8b9846ddffb0670f1aab952394e657b11e9029deaefdcd02ebd31",
+        "qwen": "effa033ece520010252333c271f6d1b3d06fc59e079a3ed58e06623959b883a1"
+      },
+      "scorer": "dprm",
+      "scoring": "right-padded decoder batch, two label logits at each original step marker; causal attention ignores right padding"
+    },
+    "versa": {
+      "assets": {
+        "prm_adapter": {
+          "id": "UW-Madison-Lee-Lab/VersaPRM",
+          "revision": "cd537f770b8077e31b10c7dc6cfd27f582e5de51"
+        },
+        "prm_base": {
+          "id": "UW-Madison-Lee-Lab/Llama-PRM800K",
+          "revision": "1973a85d64b7a00e50a278b31a6558804bf952eb"
+        }
+      },
+      "batch_token_budget": 32768,
+      "dtype": "bfloat16",
+      "max_batch": 128,
+      "max_context": 12288,
+      "pools_sha256": {
+        "llama": "9ea1ef8e11b8b9846ddffb0670f1aab952394e657b11e9029deaefdcd02ebd31",
+        "qwen": "effa033ece520010252333c271f6d1b3d06fc59e079a3ed58e06623959b883a1"
+      },
+      "scorer": "versa",
+      "scoring": "right-padded decoder batch, two label logits at each original step marker"
+    }
+  },
+  "vote_gates": {
+    "llama-dprm": [
+      0,
+      4
+    ],
+    "llama-versa": [
+      0,
+      3
+    ],
+    "qwen-dprm": [
+      0,
+      5
+    ],
+    "qwen-versa": [
+      7,
+      0
+    ]
+  }
+}
