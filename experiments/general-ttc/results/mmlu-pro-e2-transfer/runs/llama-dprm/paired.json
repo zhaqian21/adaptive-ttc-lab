@@ -1,0 +1,20 @@
+[
+  {
+    "baseline": "k10-mean",
+    "variant": "k10-min",
+    "incorrect_to_correct": 100,
+    "correct_to_incorrect": 74
+  },
+  {
+    "baseline": "k10-mean",
+    "variant": "stop5-mean",
+    "incorrect_to_correct": 86,
+    "correct_to_incorrect": 81
+  },
+  {
+    "baseline": "k10-mean",
+    "variant": "stop5-min",
+    "incorrect_to_correct": 102,
+    "correct_to_incorrect": 81
+  }
+]
