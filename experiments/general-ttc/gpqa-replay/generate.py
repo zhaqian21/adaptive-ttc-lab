@@ -32,6 +32,36 @@ def write_json(path, data):
     temporary.replace(path)
 
 
+def chat_generator(url, alias, timeout=240):
+    def generate(prompt, seed, max_tokens, temperature):
+        result = request(url + "/chat/completions", {
+            "model": alias,
+            "messages": [
+                {"role": "system", "content": "You solve multiple-choice reasoning problems carefully."},
+                {"role": "user", "content": prompt},
+            ],
+            "temperature": temperature, "seed": seed, "top_p": 0.9 if temperature else 1.0,
+            "max_tokens": max_tokens,
+        }, timeout=timeout)
+        choice = result["choices"][0]
+        return choice["message"]["content"] or "", {**result["usage"], "finish_reason": choice["finish_reason"]}
+
+    return generate
+
+
+def sample_candidate(task, index, seed, max_tokens, generate):
+    iteration = Iteration(task, generate, None, seed, max_tokens, 2, None)
+    trajectory = iteration.finish()
+    event, = iteration.events
+    usage = event["usage"]
+    return {
+        "cot_id": index, "seed": seed, "answer": trajectory.answer, "steps": list(trajectory.steps),
+        "text": event["text"], "finish_reason": usage["finish_reason"],
+        "generation_input_tokens": usage["prompt_tokens"],
+        "generation_output_tokens": usage["completion_tokens"],
+    }
+
+
 def run(model, manifest_path, output, url, workers):
     manifest_bytes = manifest_path.read_bytes()
     questions = json.loads(manifest_bytes)["questions"]
@@ -57,18 +87,7 @@ def run(model, manifest_path, output, url, workers):
         raise ValueError(f"Generator {generator['alias']} is unavailable")
     write_json(config_path, config)
 
-    def generate(prompt, seed, max_tokens, temperature):
-        result = request(url + "/chat/completions", {
-            "model": generator["alias"],
-            "messages": [
-                {"role": "system", "content": "You solve multiple-choice reasoning problems carefully."},
-                {"role": "user", "content": prompt},
-            ],
-            "temperature": temperature, "seed": seed, "top_p": 0.9 if temperature else 1.0,
-            "max_tokens": max_tokens,
-        })
-        choice = result["choices"][0]
-        return choice["message"]["content"] or "", {**result["usage"], "finish_reason": choice["finish_reason"]}
+    generate = chat_generator(url, generator["alias"])
 
     def generate_candidate(row, index):
         task_id = row["task_id"]
@@ -83,16 +102,7 @@ def run(model, manifest_path, output, url, workers):
                 raise ValueError(f"Unexpected candidate checkpoint: {task_id} {index}")
         else:
             task = Task(task_id, row["category"], row["question"], tuple(row["options"]))
-            iteration = Iteration(task, generate, None, seed, MAX_TOKENS, 2, None)
-            trajectory = iteration.finish()
-            event, = iteration.events
-            usage = event["usage"]
-            candidate = {
-                "cot_id": index, "seed": seed, "answer": trajectory.answer, "steps": list(trajectory.steps),
-                "text": event["text"], "finish_reason": usage["finish_reason"],
-                "generation_input_tokens": usage["prompt_tokens"],
-                "generation_output_tokens": usage["completion_tokens"],
-            }
+            candidate = sample_candidate(task, index, seed, MAX_TOKENS, generate)
             write_json(archive, candidate)
         return task_id, index, candidate
 

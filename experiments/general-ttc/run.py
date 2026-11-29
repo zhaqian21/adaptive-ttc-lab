@@ -18,11 +18,11 @@ from prepare import write_json
 opener = build_opener(ProxyHandler({}))
 
 
-def request(url, body=None):
+def request(url, body=None, *, timeout=240):
     req = Request(url) if body is None else Request(
         url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     try:
-        with opener.open(req, timeout=240) as response:
+        with opener.open(req, timeout=timeout) as response:
             return json.load(response)
     except HTTPError as error:
         raise RuntimeError(f"{url} HTTP {error.code}: {error.read(600).decode(errors='replace')}") from error
