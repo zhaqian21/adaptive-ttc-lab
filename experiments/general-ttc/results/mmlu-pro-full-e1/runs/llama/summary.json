@@ -1,0 +1,173 @@
+{
+  "questions": 10632,
+  "correct": 4783,
+  "accuracy": 0.4498683220466516,
+  "invalid_answers": 1771,
+  "generator_calls": 10632,
+  "input_tokens": 2692915,
+  "output_tokens": 4309959,
+  "prm_calls": 0,
+  "prm_input_tokens": 0,
+  "by_category": {
+    "business": {
+      "questions": 689,
+      "correct": 330,
+      "accuracy": 0.47895500725689405,
+      "invalid_answers": 171,
+      "generator_calls": 689,
+      "input_tokens": 151227,
+      "output_tokens": 286675,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "law": {
+      "questions": 1001,
+      "correct": 298,
+      "accuracy": 0.2977022977022977,
+      "invalid_answers": 41,
+      "generator_calls": 1001,
+      "input_tokens": 391029,
+      "output_tokens": 314928,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "psychology": {
+      "questions": 698,
+      "correct": 432,
+      "accuracy": 0.6189111747851003,
+      "invalid_answers": 13,
+      "generator_calls": 698,
+      "input_tokens": 157207,
+      "output_tokens": 184464,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "biology": {
+      "questions": 617,
+      "correct": 403,
+      "accuracy": 0.653160453808752,
+      "invalid_answers": 35,
+      "generator_calls": 617,
+      "input_tokens": 164051,
+      "output_tokens": 186288,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "chemistry": {
+      "questions": 1032,
+      "correct": 406,
+      "accuracy": 0.39341085271317827,
+      "invalid_answers": 313,
+      "generator_calls": 1032,
+      "input_tokens": 279630,
+      "output_tokens": 582403,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "history": {
+      "questions": 281,
+      "correct": 117,
+      "accuracy": 0.41637010676156583,
+      "invalid_answers": 9,
+      "generator_calls": 281,
+      "input_tokens": 99537,
+      "output_tokens": 83204,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "other": {
+      "questions": 824,
+      "correct": 372,
+      "accuracy": 0.45145631067961167,
+      "invalid_answers": 50,
+      "generator_calls": 824,
+      "input_tokens": 156392,
+      "output_tokens": 229371,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "health": {
+      "questions": 718,
+      "correct": 395,
+      "accuracy": 0.5501392757660167,
+      "invalid_answers": 20,
+      "generator_calls": 718,
+      "input_tokens": 158364,
+      "output_tokens": 190516,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "economics": {
+      "questions": 744,
+      "correct": 437,
+      "accuracy": 0.5873655913978495,
+      "invalid_answers": 41,
+      "generator_calls": 744,
+      "input_tokens": 166586,
+      "output_tokens": 210698,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "math": {
+      "questions": 1251,
+      "correct": 605,
+      "accuracy": 0.48361310951239006,
+      "invalid_answers": 299,
+      "generator_calls": 1251,
+      "input_tokens": 251792,
+      "output_tokens": 587361,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "physics": {
+      "questions": 1199,
+      "correct": 470,
+      "accuracy": 0.3919933277731443,
+      "invalid_answers": 339,
+      "generator_calls": 1199,
+      "input_tokens": 290456,
+      "output_tokens": 615074,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "computer science": {
+      "questions": 310,
+      "correct": 143,
+      "accuracy": 0.4612903225806452,
+      "invalid_answers": 50,
+      "generator_calls": 310,
+      "input_tokens": 74415,
+      "output_tokens": 117320,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "philosophy": {
+      "questions": 399,
+      "correct": 162,
+      "accuracy": 0.40601503759398494,
+      "invalid_answers": 24,
+      "generator_calls": 399,
+      "input_tokens": 76356,
+      "output_tokens": 107880,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    },
+    "engineering": {
+      "questions": 869,
+      "correct": 213,
+      "accuracy": 0.24510932105868816,
+      "invalid_answers": 366,
+      "generator_calls": 869,
+      "input_tokens": 275873,
+      "output_tokens": 613777,
+      "prm_calls": 0,
+      "prm_input_tokens": 0
+    }
+  },
+  "macro_accuracy": 0.45967801352786564,
+  "method": "E1",
+  "outer_k": 1,
+  "manifest_sha256": "b45d8a90ffff1f0842dc69a4a1a2755b97f12adeca899f51ce96883b5e39043d",
+  "elapsed_seconds": 1366.2177685014904,
+  "timing_basis": "evaluation wall clock"
+}
