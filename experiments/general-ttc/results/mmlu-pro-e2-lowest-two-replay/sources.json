@@ -1,0 +1,55 @@
+{
+  "archives": {
+    "mmlu-pro-e2-online": {
+      "archive_url": "https://raw.githubusercontent.com/zhaqian21/adaptive-ttc-lab/275f76459db89fab7ceca84b46d8f0373d224513/experiments/general-ttc/results/mmlu-pro-e2-online/",
+      "checksum_manifest_sha256": "705dd2798c924d8edf2c9693b3b800ce2e5993348d388c9149e842487e9db258",
+      "commit": "275f76459db89fab7ceca84b46d8f0373d224513",
+      "files": {
+        "runs/k10-mean/config.json": "b2f2dba7c5d073edf4c5181d708c426dcfe6aa910d5607ca30e326c9cafc9871",
+        "runs/k10-mean/predictions.jsonl.gz": "d203840d1c66285e5ffc582a9721588291aee1787c6462c267c843a46d9da553",
+        "runs/k10-mean/summary.json": "9d7a4adfa9632500f407ba875058a1dfea899b85bad4933b1266329c5f1f553f"
+      },
+      "pull_request": 46
+    },
+    "mmlu-pro-e2-transfer": {
+      "archive_url": "https://raw.githubusercontent.com/zhaqian21/adaptive-ttc-lab/2ab98836aef79ada63fdf6d327ac1622648205d8/experiments/general-ttc/results/mmlu-pro-e2-transfer/",
+      "checksum_manifest_sha256": "2f0dc7bb2c83510426f9c42e4812e4df0d9c187a413fdec7aeb4b76f1a6636f6",
+      "commit": "2ab98836aef79ada63fdf6d327ac1622648205d8",
+      "files": {
+        "runs/llama-dprm/k10-mean/config.json": "a4063d8ef41fbbb33f9da3d85d4dea88fee3feeb841483806021190f2bfa1408",
+        "runs/llama-dprm/k10-mean/predictions-01.jsonl.gz": "21bfc44d2fa3950b0126b3bed7d0db3029424faa398c6f969f8e0374fb1f4fb7",
+        "runs/llama-dprm/k10-mean/predictions-02.jsonl.gz": "beefc57b489c640fc92af6537a99ded283a8ddadaab69ce32907427f8b65373f",
+        "runs/llama-dprm/k10-mean/predictions-03.jsonl.gz": "be98fae7d919139773346dbaa2754d03a3801f97b60b5c1823a5722fd15ede68",
+        "runs/llama-dprm/k10-mean/predictions-04.jsonl.gz": "72c5dfd3c0a7434ec35e7cfb75ad63d840f2b0cd0077bd14f3d19e53c33bf326",
+        "runs/llama-dprm/k10-mean/summary.json": "32af9af22a19dfff48ccfbc4423f51f1fda3c9aacb2becc0da453e012e1290ca",
+        "runs/llama-versa/k10-mean/config.json": "42a572f665b2a1184867d6c1fba2a8d4080e04eb129baad662fcf13b2e4797e1",
+        "runs/llama-versa/k10-mean/predictions-01.jsonl.gz": "9c9783f80f06397a00a037bf3df5444265326f4b706c686672449b8deb9477c1",
+        "runs/llama-versa/k10-mean/predictions-02.jsonl.gz": "c0eb86337ff6f8f690aaacc2ff014d930c535957b614894123cd87e4988fb18b",
+        "runs/llama-versa/k10-mean/predictions-03.jsonl.gz": "5f32f1432e97bd5eb4d07f860cf1f35b962d3a8945fd5d68b1a8b8e82d01c929",
+        "runs/llama-versa/k10-mean/predictions-04.jsonl.gz": "b23140bb6d857c978835131a14a137a039dd684076867e31c03c4e31973afbe7",
+        "runs/llama-versa/k10-mean/summary.json": "33e4bacd8fc738989882e69014bb52f34397f0bd46aaf166afe7a81b00679670",
+        "runs/qwen-versa/k10-mean/config.json": "19e7e0207a64cf49ff6a088b3992d7c687991acd5fa0025899f01a0723a89a17",
+        "runs/qwen-versa/k10-mean/predictions-01.jsonl.gz": "8d907ee6c3a9e83aae09191df7bdeb4be8b6f89236c0663d1d69ab0fe14caa48",
+        "runs/qwen-versa/k10-mean/predictions-02.jsonl.gz": "449a551c606588a3ae1bd64db89cebcbadf2a5f37143088ad4d0d34179bbe816",
+        "runs/qwen-versa/k10-mean/predictions-03.jsonl.gz": "e6405660129881f242b4aac70ee09cd9f982ee5fef23c72a5b9ecc773e0edf0d",
+        "runs/qwen-versa/k10-mean/predictions-04.jsonl.gz": "1305a7916b3ac5c4e0e44b44e7cea94b609f67ec0298f5a64219af97adf6ed3a",
+        "runs/qwen-versa/k10-mean/summary.json": "4589a26b3a666cca53f8ee53f6c9b2b21116a7479cbb7735961986610a8663ac"
+      },
+      "pull_request": 47
+    }
+  },
+  "frozen_questions": {
+    "sha256": "88dee7f7f2ac326ddca16ff6ecc29f0c5b8ab918a6de4b249caf8ebb2b43cba2",
+    "url": "https://raw.githubusercontent.com/zhaqian21/adaptive-ttc-lab/2ab98836aef79ada63fdf6d327ac1622648205d8/experiments/general-ttc/results/mmlu-pro-1400/mmlu-pro-1400.json.gz"
+  },
+  "reference": {
+    "commit": "49a8485afe5050e8468e4266864e1e0b23e0d457",
+    "files": {
+      "llama-dprm.jsonl.gz": "8b2582d3dbb11c7d0b28afcda18a4e015599f3fd94cbaaebed757f74e548ea61",
+      "llama-versa.jsonl.gz": "e9b37f9ee35090581136342069f18dc79118df22750ee0cf6e92bf336be3016e",
+      "qwen-dprm.jsonl.gz": "997d128746ce2b118cb724dba312d77044e309dc2b4eb55684d1b9a1e69557c7",
+      "qwen-versa.jsonl.gz": "2a698f56d162479a113ce28c7b7836db4b26affd432d1075d1ac90e42bb49b9a"
+    },
+    "pull_request": 49
+  }
+}

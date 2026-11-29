@@ -1,0 +1,13 @@
+combination,arm,questions,correct,accuracy,flip_correct_vs_mean,flip_wrong_vs_mean,flip_correct_vs_min,flip_wrong_vs_min
+qwen-versa,stop5-mean,1400,862,0.6157142857142858,0,0,28,38
+qwen-versa,stop5-min,1400,872,0.6228571428571429,38,28,0,0
+qwen-versa,stop5-lowest-two,1400,870,0.6214285714285714,32,24,14,16
+llama-versa,stop5-mean,1400,860,0.6142857142857143,0,0,39,34
+llama-versa,stop5-min,1400,855,0.6107142857142858,34,39,0,0
+llama-versa,stop5-lowest-two,1400,860,0.6142857142857143,34,34,19,14
+qwen-dprm,stop5-mean,1400,893,0.6378571428571429,0,0,18,40
+qwen-dprm,stop5-min,1400,915,0.6535714285714286,40,18,0,0
+qwen-dprm,stop5-lowest-two,1400,910,0.65,29,12,12,17
+llama-dprm,stop5-mean,1400,867,0.6192857142857143,0,0,23,54
+llama-dprm,stop5-min,1400,898,0.6414285714285715,54,23,0,0
+llama-dprm,stop5-lowest-two,1400,889,0.635,43,21,16,25
