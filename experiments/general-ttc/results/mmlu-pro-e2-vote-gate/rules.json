@@ -1,0 +1,486 @@
+[
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 0,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 1,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 2,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 3,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 4,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 5,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 6,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 7,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 8,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 9,
+    "minimum_vote_margin": 10
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 0
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 1
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 2
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 3
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 4
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 5
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 6
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 7
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 8
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 9
+  },
+  {
+    "minimum_leading_votes": 10,
+    "minimum_vote_margin": 10
+  }
+]
