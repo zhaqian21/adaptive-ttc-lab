@@ -1,6 +1,7 @@
 """Batch-score each newly generated GPQA trajectory once using the pinned PRMs."""
 
 import argparse
+from hashlib import sha256
 import json
 import math
 import os
@@ -101,6 +102,14 @@ def score(args):
     }
     if args.scorer == "dprm":
         parameters["scoring"] += "; causal attention ignores right padding"
+    selected = None
+    if args.candidate_selection is not None:
+        raw = args.candidate_selection.read_bytes()
+        entries = json.loads(raw)
+        selected = {tuple(item[k] for k in ("model", "task_id", "cot_id")) for item in entries}
+        if not selected or len(selected) != len(entries):
+            raise ValueError("Empty or duplicate selection")
+        parameters["candidate_selection_sha256"] = sha256(raw).hexdigest()
     existing = set()
     prior = None
     if output.exists():
@@ -129,6 +138,8 @@ def score(args):
         for candidate in row["candidates"]:
             cot_id, answer = candidate["cot_id"], candidate["answer"]
             key = (row["model"], row["task_id"], cot_id)
+            if selected is not None and key not in selected:
+                continue
             matched.add(key)
             if key in existing:
                 continue
@@ -137,10 +148,15 @@ def score(args):
                 steps.append(f"The answer is ({answer}) {task.options[ord(answer) - ord('A')]}.")
             record = {"model": row["model"], "task_id": row["task_id"], "cot_id": cot_id,
                       "scored_step_count": len(steps)}
+            if selected is not None:
+                data = json.dumps(candidate, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+                record["candidate_sha256"] = sha256(data).hexdigest()
             if steps:
                 remaining.append((record, encode(prm, args.scorer, question, steps)))
             else:
                 blank.append(record)
+    if selected is not None and selected != matched:
+        raise ValueError("Selection contains a candidate outside the pool")
     if not existing <= matched:
         raise ValueError("Score checkpoint contains candidates outside the frozen pools")
     queue = deque(sorted(remaining, key=lambda item: len(item[1][0]), reverse=True))
@@ -172,6 +188,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("pool-dir", "output-dir", "models"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--candidate-selection", type=Path)
     parser.add_argument("--scorer", choices=SCORERS, required=True)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--max-context", type=int, default=12288)
