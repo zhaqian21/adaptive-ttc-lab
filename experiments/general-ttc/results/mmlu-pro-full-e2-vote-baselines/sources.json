@@ -1,0 +1,27 @@
+{
+  "e1_pr": 56,
+  "e1_commit": "8ea514bdcbd0f7fa11d0aba85152ff047b70b45f",
+  "e1_predictions_sha256": "c0957ea133fd74d9e9c9ffeea753f2990ed7911efee09d716858638fec3f4fa1",
+  "e2_pr": 59,
+  "e2_commit": "573e3dfe0687162fb190138f9134eecb00a48494",
+  "e2_manifest_sha256": "c2601ffdc743c78e9c5c0631cecc1d8dcf66e37486cd070833c84fd5cca838a3",
+  "history": {
+    "mmlu-pro-e2-online": [
+      "275f76459db89fab7ceca84b46d8f0373d224513",
+      "705dd2798c924d8edf2c9693b3b800ce2e5993348d388c9149e842487e9db258"
+    ],
+    "mmlu-pro-e2-transfer": [
+      "2ab98836aef79ada63fdf6d327ac1622648205d8",
+      "2f0dc7bb2c83510426f9c42e4812e4df0d9c187a413fdec7aeb4b76f1a6636f6"
+    ]
+  },
+  "official_revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+  "official_parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "questions": 12032,
+  "new_questions": 10632,
+  "historical_questions": 1400,
+  "historical_reordered_option_questions": 20,
+  "max_candidates": 10,
+  "window": 5,
+  "ac_threshold": 0.95
+}
