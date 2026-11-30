@@ -23,7 +23,12 @@
   "historical_reordered_option_questions": 20,
   "step_aggregation": {
     "stop5-min": "minimum",
-    "stop5-mean": "arithmetic mean"
+    "stop5-mean": "arithmetic mean",
+    "stop3-cap5-min": "minimum"
+  },
+  "compressed_budget": {
+    "agreement_stop": 3,
+    "max_candidates": 5
   },
   "vote_gate": {
     "pull_request": 50,
