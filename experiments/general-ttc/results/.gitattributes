@@ -1,0 +1,9 @@
+# These JSON files are hashed by the archived GPQA scoring metadata.
+gpqa-diamond-truncation-repair/selection.json text eol=lf
+gpqa-diamond-truncation-extension/selection.json text eol=lf
+
+# Keep replay checksums valid with Git for Windows' default checkout settings.
+e2-literature-baseline-replay/comparison.csv text eol=lf
+e2-literature-baseline-replay/comparison.md text eol=lf
+e2-literature-baseline-replay/replay.json text eol=lf
+e2-literature-baseline-replay/SHA256SUMS text eol=lf
