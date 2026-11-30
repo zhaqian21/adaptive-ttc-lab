@@ -1,4 +1,4 @@
-"""Replay three voting policies on the complete, variable-length PR #59 pools."""
+"""Replay early stopping and vote-gated scoring on the complete PR #59 pools."""
 
 import argparse
 from collections import Counter
@@ -28,7 +28,11 @@ PAIRS = {
 METHODS = {
     "esc": "ESC（2024 · ICLR）", "ac": "AC（2023 · EMNLP）",
     "stop5-vote": "五条一致早停＋多数票", "stop5-min": "五条一致早停＋最低步分（我们的方法）",
+    "stop5-gate-min": "五条一致早停＋票差按需评分",
 }
+# The PR #50 operating points also frozen for transfer in the GPQA study.
+FROZEN_GATES = {"qwen-dprm": (0, 5), "qwen-versa": (7, 0), "llama-dprm": (0, 4), "llama-versa": (0, 3)}
+GATE_COMMIT = "a7487998fe9115634771c6b675de080c6047b68a"
 FULL_E1 = "8ea514bdcbd0f7fa11d0aba85152ff047b70b45f"
 FULL_E2 = "573e3dfe0687162fb190138f9134eecb00a48494"
 DATASET = "b189ec765aa7ed75c8acfea42df31fdae71f97be"
@@ -155,7 +159,7 @@ def ac(answers):
     return majority(answers), CAP, "vote-at-cap"
 
 
-def decisions(row, candidates):
+def decisions(row, candidates, thresholds):
     answers = [candidate["answer"] for candidate in candidates]
     count = len(answers)
     unanimous = bool(answers[0]) and answers[:WINDOW] == [answers[0]] * WINDOW
@@ -182,9 +186,17 @@ def decisions(row, candidates):
     reference = outcome(best, count, "agreement" if unanimous else "prm", not unanimous)
     if (best != row["selected"] or any(row[k] != reference[k] for k in (*COST, "prediction", "correct"))):
         raise ValueError(f"PR #59 selection or usage did not reproduce at official ID {row['question_id']}")
+    vote = outcome(majority(answers), count, "agreement" if unanimous else "vote-at-cap")
+    counts = sorted(Counter(a for a in answers if a).values(), reverse=True)
+    leading, runner_up = (counts + [0, 0])[:2]
+    margin = leading - runner_up
+    min_leading, min_margin = thresholds
+    use_vote = leading >= min_leading and margin >= min_margin
+    gated = vote if unanimous or use_vote else reference
     return {"esc": outcome(*esc(answers)), "ac": outcome(*ac(answers)),
-            "stop5-vote": outcome(majority(answers), count, "agreement" if unanimous else "vote-at-cap"),
-            "stop5-min": reference}
+            "stop5-vote": vote, "stop5-min": reference,
+            "stop5-gate-min": {**gated, "leading_votes": leading, "runner_up_votes": runner_up,
+                               "vote_margin": margin}}
 
 
 def metrics(combination, method, rows):
@@ -203,11 +215,23 @@ def write_report(output, table):
     lines = ["# MMLU-Pro 全量早停基线同池回放", "",
              "每格依次为正确率（答对题数） / 总 token / PRM 调用次数。每个条件均为 12,032 题。", "",
              "| 组合 | E1 直接作答 | " + " | ".join(METHODS.values()) + " |",
-             "|---|---:|---:|---:|---:|---:|"]
+             "|---|" + "---:|" * (len(METHODS) + 1)]
     for pair, label in PAIRS.items():
         model = pair.split("-")[0]
         values = [cell(totals[model, "e1"]), *(cell(totals[pair, method]) for method in METHODS)]
         lines.append("| " + " | ".join([label, *values]) + " |")
+    lines += ["", "## 票差按需评分相比所有分歧题用最低步分", "",
+              "| 组合 | 最低领先票数 / 最低票差 | 正确率变化（百分点 / 题） | 节省总 token | 节省 PRM 调用 |",
+              "|---|---:|---:|---:|---:|"]
+    for pair, label in PAIRS.items():
+        full, gated = (totals[pair, method] for method in ("stop5-min", "stop5-gate-min"))
+        delta = gated["correct"] - full["correct"]
+        saved_tokens = full["total_tokens"] - gated["total_tokens"]
+        saved_calls = full["prm_calls"] - gated["prm_calls"]
+        lead, margin = FROZEN_GATES[pair]
+        lines.append(f"| {label} | {lead} / {margin} | {100 * delta / N:+.2f} / {delta:+,} | "
+                     f"{saved_tokens:,}（{saved_tokens / full['total_tokens']:.2%}） | "
+                     f"{saved_calls:,}（{saved_calls / full['prm_calls']:.2%}） |")
     lines += [
         "", "## 数据与规则", "",
         "- 新增 10,632 题使用 [PR #59](https://github.com/zhaqian21/adaptive-ttc-lab/pull/59) 的有序候选。"
@@ -218,7 +242,10 @@ def write_report(output, table):
         "- ESC 用连续非重叠五条窗口，命中一致即返回，最多十条。AC 使用前两名票数的 Beta 后验，阈值 0.95。"
         "达到上限时取多数票。五条一致早停＋多数票沿用最低步分方法的生成条数。空答案跳过，平票取最早出现的并列答案。"
         "[ESC，ICLR 2024](https://openreview.net/forum?id=ndR8Ytrzhh) · [AC，EMNLP 2023](https://aclanthology.org/2023.emnlp-main.761/)",
-        "- PR #59 的早停题只生成五条，这些题在三个回放规则下都能在已有前缀内作出决定。"
+        "- 票差方案在前五条一致时直接返回。分歧题完成十条后，领先票数和票差同时满足门槛才用多数票。"
+        "只有一个有效选项时第二名记零票。阈值沿用在 1,400 题上选择、用于跨题集迁移的「最多低 1 个百分点」四组阈值。"
+        "全量题单原样复用阈值。[PR #50](https://github.com/zhaqian21/adaptive-ttc-lab/pull/50)",
+        "- PR #59 的早停题只生成五条，回放规则均能在已有前缀内作出决定。"
         "总 token 取生成输入和输出及 PRM 输入之和。PRM 调用按实际需要评分的轨迹数统计。", "",
         "## 复现", "",
         "需要 Python 3.9 或更新版本和 PyArrow。从仓库根目录运行以下命令。"
@@ -286,11 +313,12 @@ def run(framework, e2, e1_path, parquet, output):
             results.append({"question_id": qid, "category": row["category"], "gold": row["gold"],
                             "origin": row["origin"], "candidate_answers": [c["answer"] for c in candidates],
                             "e1": {k: base[model][k] for k in ("prediction", "correct", *COST)},
-                            "outcomes": decisions(row, candidates)})
+                            "outcomes": decisions(row, candidates, FROZEN_GATES[pair])})
         if prior or sum(r["origin"] == "reused-online" for r in results) != HISTORICAL:
             raise ValueError(f"Historical alignment is incomplete: {pair}")
         rows = [metrics(pair, m, [r["outcomes"][m] for r in results]) for m in METHODS]
-        if any(rows[-1][k] != expected[pair][k] for k in ("questions", "correct", *COST, "total_tokens")):
+        minimum = next(r for r in rows if r["method"] == "stop5-min")
+        if any(minimum[k] != expected[pair][k] for k in ("questions", "correct", *COST, "total_tokens")):
             raise ValueError(f"PR #59 group totals did not reproduce: {pair}")
         table.extend(rows)
         write_jsonl(output / f"{pair}.jsonl.gz", results)
@@ -304,6 +332,10 @@ def run(framework, e2, e1_path, parquet, output):
                "official_revision": DATASET, "official_parquet_sha256": DATASET_SHA,
                "questions": N, "new_questions": N - HISTORICAL, "historical_questions": HISTORICAL,
                "historical_reordered_option_questions": len(reordered),
+               "vote_gate": {"pull_request": 50, "commit": GATE_COMMIT,
+                             "selection": "at most 1 percentage point below full PRM on the 1400-question pool",
+                             "thresholds": {pair: {"minimum_leading_votes": lead, "minimum_vote_margin": margin}
+                                            for pair, (lead, margin) in FROZEN_GATES.items()}},
                "max_candidates": CAP, "window": WINDOW, "ac_threshold": AC_THRESHOLD})
     names = sorted(["README.md", "sources.json", "comparison.csv", *(f"{p}.jsonl.gz" for p in PAIRS)])
     (output / "SHA256SUMS").write_bytes("".join(

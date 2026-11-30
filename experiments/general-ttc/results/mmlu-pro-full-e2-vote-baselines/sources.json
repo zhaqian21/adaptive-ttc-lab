@@ -21,6 +21,29 @@
   "new_questions": 10632,
   "historical_questions": 1400,
   "historical_reordered_option_questions": 20,
+  "vote_gate": {
+    "pull_request": 50,
+    "commit": "a7487998fe9115634771c6b675de080c6047b68a",
+    "selection": "at most 1 percentage point below full PRM on the 1400-question pool",
+    "thresholds": {
+      "qwen-dprm": {
+        "minimum_leading_votes": 0,
+        "minimum_vote_margin": 5
+      },
+      "qwen-versa": {
+        "minimum_leading_votes": 7,
+        "minimum_vote_margin": 0
+      },
+      "llama-dprm": {
+        "minimum_leading_votes": 0,
+        "minimum_vote_margin": 4
+      },
+      "llama-versa": {
+        "minimum_leading_votes": 0,
+        "minimum_vote_margin": 3
+      }
+    }
+  },
   "max_candidates": 10,
   "window": 5,
   "ac_threshold": 0.95
