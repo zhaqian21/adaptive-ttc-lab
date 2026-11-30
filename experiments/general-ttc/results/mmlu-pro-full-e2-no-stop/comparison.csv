@@ -1,0 +1,5 @@
+pair,questions,continued_questions,reused_disagreements,baseline_correct,fixed_correct,baseline_total_tokens,fixed_total_tokens,baseline_prm_calls,fixed_prm_calls,new_generation_calls,new_prm_calls,empty_unscored_candidates,wrong_to_correct,correct_to_wrong,continuation_seconds,additional_input_tokens,additional_output_tokens,additional_prm_input_tokens
+qwen-dprm,12032,5102,6930,8074,8190,88138224,117381392,69300,120320,25510,51020,0,147,31,6689.66,5654070,4518041,19071057
+llama-dprm,12032,3212,8820,8033,8091,134524051,156193516,88200,120320,16060,32120,0,75,17,4742.91,3660760,4001470,14007235
+qwen-versa,12032,5143,6889,7799,7878,85653714,114451908,68890,120320,25715,51430,0,109,30,5890.58,5701960,4564037,18532197
+llama-versa,12032,3243,8789,7701,7746,130563931,152199234,87890,120320,16215,32430,0,63,18,4272.91,3718080,4062596,13854627
