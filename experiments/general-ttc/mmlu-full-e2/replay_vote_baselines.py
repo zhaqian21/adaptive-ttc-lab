@@ -8,6 +8,7 @@ from hashlib import sha256
 import json
 from math import comb
 from pathlib import Path
+from statistics import fmean
 from string import ascii_uppercase
 import sys
 from unicodedata import normalize
@@ -27,7 +28,9 @@ PAIRS = {
 }
 METHODS = {
     "esc": "ESC（2024 · ICLR）", "ac": "AC（2023 · EMNLP）",
-    "stop5-vote": "五条一致早停＋多数票", "stop5-min": "五条一致早停＋最低步分（我们的方法）",
+    "stop5-vote": "五条早停＋多数票（无 PRM）",
+    "stop5-mean": "五条早停＋PRM 平均步分（消融最低步分）",
+    "stop5-min": "五条早停＋PRM 最低步分（完整方法）",
     "stop5-gate-min": "五条一致早停＋票差按需评分",
 }
 # The PR #50 operating points also frozen for transfer in the GPQA study.
@@ -167,11 +170,11 @@ def decisions(row, candidates, thresholds):
             or [c["index"] for c in candidates] != list(range(count))):
         raise ValueError(f"Unexpected candidate prefix at official ID {row['question_id']}")
 
-    def rank(i):
+    def rank(i, aggregate):
         c = candidates[i]
-        return bool(c["answer"]), min(c["step_scores"]) if c["step_scores"] else -1.0
+        return bool(c["answer"]), aggregate(c["step_scores"]) if c["step_scores"] else -1.0
 
-    best = 0 if unanimous else max(range(count), key=rank)
+    best = 0 if unanimous else max(range(count), key=lambda i: rank(i, min))
 
     def outcome(index, size, route, use_prm=False):
         prefix = candidates[:size]
@@ -186,6 +189,7 @@ def decisions(row, candidates, thresholds):
     reference = outcome(best, count, "agreement" if unanimous else "prm", not unanimous)
     if (best != row["selected"] or any(row[k] != reference[k] for k in (*COST, "prediction", "correct"))):
         raise ValueError(f"PR #59 selection or usage did not reproduce at official ID {row['question_id']}")
+    average = reference if unanimous else outcome(max(range(count), key=lambda i: rank(i, fmean)), count, "prm", True)
     vote = outcome(majority(answers), count, "agreement" if unanimous else "vote-at-cap")
     counts = sorted(Counter(a for a in answers if a).values(), reverse=True)
     leading, runner_up = (counts + [0, 0])[:2]
@@ -194,7 +198,7 @@ def decisions(row, candidates, thresholds):
     use_vote = leading >= min_leading and margin >= min_margin
     gated = vote if unanimous or use_vote else reference
     return {"esc": outcome(*esc(answers)), "ac": outcome(*ac(answers)),
-            "stop5-vote": vote, "stop5-min": reference,
+            "stop5-vote": vote, "stop5-mean": average, "stop5-min": reference,
             "stop5-gate-min": {**gated, "leading_votes": leading, "runner_up_votes": runner_up,
                                "vote_margin": margin}}
 
@@ -242,6 +246,8 @@ def write_report(output, table):
         "- ESC 用连续非重叠五条窗口，命中一致即返回，最多十条。AC 使用前两名票数的 Beta 后验，阈值 0.95。"
         "达到上限时取多数票。五条一致早停＋多数票沿用最低步分方法的生成条数。空答案跳过，平票取最早出现的并列答案。"
         "[ESC，ICLR 2024](https://openreview.net/forum?id=ndR8Ytrzhh) · [AC，EMNLP 2023](https://aclanthology.org/2023.emnlp-main.761/)",
+        "- 多数票列消融 PRM 选优。平均步分列消融最低步分，沿用原来的早停、候选和 PRM 步分，"
+        "按每条候选的平均步分排名。PRM 排名优先考虑有效答案，平分时取最早候选。",
         "- 票差方案在前五条一致时直接返回。分歧题完成十条后，领先票数和票差同时满足门槛才用多数票。"
         "只有一个有效选项时第二名记零票。阈值沿用在 1,400 题上选择、用于跨题集迁移的「最多低 1 个百分点」四组阈值。"
         "全量题单原样复用阈值。[PR #50](https://github.com/zhaqian21/adaptive-ttc-lab/pull/50)",
@@ -320,6 +326,9 @@ def run(framework, e2, e1_path, parquet, output):
         minimum = next(r for r in rows if r["method"] == "stop5-min")
         if any(minimum[k] != expected[pair][k] for k in ("questions", "correct", *COST, "total_tokens")):
             raise ValueError(f"PR #59 group totals did not reproduce: {pair}")
+        average = next(r for r in rows if r["method"] == "stop5-mean")
+        if any(average[k] != minimum[k] for k in COST):
+            raise ValueError(f"Step aggregation changed the inference cost: {pair}")
         table.extend(rows)
         write_jsonl(output / f"{pair}.jsonl.gz", results)
     with (output / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
@@ -332,6 +341,7 @@ def run(framework, e2, e1_path, parquet, output):
                "official_revision": DATASET, "official_parquet_sha256": DATASET_SHA,
                "questions": N, "new_questions": N - HISTORICAL, "historical_questions": HISTORICAL,
                "historical_reordered_option_questions": len(reordered),
+               "step_aggregation": {"stop5-min": "minimum", "stop5-mean": "arithmetic mean"},
                "vote_gate": {"pull_request": 50, "commit": GATE_COMMIT,
                              "selection": "at most 1 percentage point below full PRM on the 1400-question pool",
                              "thresholds": {pair: {"minimum_leading_votes": lead, "minimum_vote_margin": margin}

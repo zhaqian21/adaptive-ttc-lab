@@ -21,6 +21,10 @@
   "new_questions": 10632,
   "historical_questions": 1400,
   "historical_reordered_option_questions": 20,
+  "step_aggregation": {
+    "stop5-min": "minimum",
+    "stop5-mean": "arithmetic mean"
+  },
   "vote_gate": {
     "pull_request": 50,
     "commit": "a7487998fe9115634771c6b675de080c6047b68a",
