@@ -7,3 +7,7 @@ e2-literature-baseline-replay/comparison.csv text eol=lf
 e2-literature-baseline-replay/comparison.md text eol=lf
 e2-literature-baseline-replay/replay.json text eol=lf
 e2-literature-baseline-replay/SHA256SUMS text eol=lf
+e2-reasc-replay/*.json text eol=lf
+e2-reasc-replay/comparison.csv text eol=lf
+e2-reasc-replay/comparison.md text eol=lf
+e2-reasc-replay/SHA256SUMS text eol=lf

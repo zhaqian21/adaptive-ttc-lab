@@ -143,7 +143,7 @@ def mmlu_candidates(row):
     } for index, (candidate, gen) in enumerate(zip(row["candidates"], generation))]
 
 
-def replay_mmlu(reference):
+def mmlu_baseline_inputs(reference):
     sources = load(reference / "sources.json")
     frozen = sources["frozen_questions"]
     frozen_path = RESULTS / "mmlu-pro-1400" / frozen["url"].rsplit("/", 1)[1]
@@ -161,6 +161,11 @@ def replay_mmlu(reference):
         previous = read_jsonl(reference / f"{pair}.jsonl.gz")
         if [row["task_id"] for row in raw] != [row["task_id"] for row in previous]:
             raise ValueError(f"PR #49 question order differs for {pair}")
+        yield pair, raw, previous
+
+
+def replay_mmlu(reference):
+    for pair, raw, previous in mmlu_baseline_inputs(reference):
         rows = []
         for source, archived in zip(raw, previous):
             result = evaluate(source, mmlu_candidates(source), pair)
@@ -203,8 +208,8 @@ def replay_gpqa(reference):
         yield pair, rows
 
 
-def summarize(dataset, pair, rows):
-    for method, label in METHODS.items():
+def summarize(dataset, pair, rows, methods=METHODS):
+    for method, label in methods.items():
         outcomes = [row["outcomes"][method] for row in rows]
         fields = ("correct", "generation_calls", *GEN_COST, *PRM_COST)
         totals = {key: sum(outcome[key] for outcome in outcomes) for key in fields}
@@ -229,13 +234,13 @@ def verify_totals(comparisons, references):
                     raise ValueError(f"Archived {field} differs for {dataset} {pair} {method}")
 
 
-def write_table(path, comparisons):
+def write_table(path, comparisons, methods=METHODS):
     lookup = {(row["dataset"], row["combination"], row["method"]): row for row in comparisons}
     header = "| 数据集 | 方法 | " + " | ".join(PAIR_LABELS.values()) + " |"
     lines = ["# 两个数据集上的同池基线对照", "", "每格依次为正确率（答对题数） / 总 token / PRM 调用数。", "",
              header, "|---|---|---:|---:|---:|---:|"]
     for dataset, name in DATASETS.items():
-        for method, label in METHODS.items():
+        for method, label in methods.items():
             cells = [name, label]
             for pair in PAIR_LABELS:
                 row = lookup[dataset, pair, method]
