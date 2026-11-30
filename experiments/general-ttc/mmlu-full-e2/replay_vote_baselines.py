@@ -35,6 +35,8 @@ METHODS = {
     "stop5-min": "五条早停＋PRM 最低步分（完整方法）",
     "stop5-gate-min": "五条一致早停＋票差按需评分",
     "stop3-cap5-min": "三条早停＋最多五条＋PRM 最低步分",
+    "stop3-cap10-min": "三条早停＋最多十条＋PRM 最低步分",
+    "stop5-cap5-min": "五条早停＋最多五条＋PRM 最低步分",
 }
 # The PR #50 operating points also frozen for transfer in the GPQA study.
 FROZEN_GATES = {"qwen-dprm": (0, 5), "qwen-versa": (7, 0), "llama-dprm": (0, 4), "llama-versa": (0, 3)}
@@ -202,16 +204,19 @@ def decisions(row, candidates, thresholds):
     gated = vote if unanimous or use_vote else reference
     first = answers[0]
     agree_three = bool(first) and answers[:COMPRESSED_STOP] == [first] * COMPRESSED_STOP
-    if agree_three:
-        compressed = outcome(0, COMPRESSED_STOP, "agreement")
+    stop_at_three = outcome(0, COMPRESSED_STOP, "agreement") if agree_three else None
+    if unanimous:
+        cap_at_five = reference
     else:
         best_five = max(range(COMPRESSED_CAP), key=lambda i: rank(i, min))
-        compressed = outcome(best_five, COMPRESSED_CAP, "prm", True)
+        cap_at_five = outcome(best_five, COMPRESSED_CAP, "prm", True)
     return {"esc": outcome(*esc(answers)), "ac": outcome(*ac(answers)),
             "stop5-vote": vote, "stop5-mean": average, "stop5-min": reference,
             "stop5-gate-min": {**gated, "leading_votes": leading, "runner_up_votes": runner_up,
                                "vote_margin": margin},
-            "stop3-cap5-min": compressed}
+            "stop3-cap5-min": stop_at_three or cap_at_five,
+            "stop3-cap10-min": stop_at_three or reference,
+            "stop5-cap5-min": cap_at_five}
 
 
 def metrics(combination, method, rows):
@@ -261,6 +266,8 @@ def write_report(output, table):
         "按每条候选的平均步分排名。PRM 排名优先考虑有效答案，平分时取最早候选。",
         "- 三条早停方案在前三条答案一致时直接返回，其余题使用前五条候选并按最低步分排序。"
         "前三条有分歧的题在原实验中均已生成完整十条并保存评分，可以按前五条的生成和 PRM 用量精确回放。",
+        "- 3/10 对照只把一致检查提前到第三条，其余题补到十条。5/5 保留五条一致检查，"
+        "前五条有分歧时直接从这五条里按 PRM 最低步分选优。两组分别测提前早停和压低候选上限。",
         "- 票差方案在前五条一致时直接返回。分歧题完成十条后，领先票数和票差同时满足门槛才用多数票。"
         "只有一个有效选项时第二名记零票。阈值沿用在 1,400 题上选择、用于跨题集迁移的「最多低 1 个百分点」四组阈值。"
         "全量题单原样复用阈值。[PR #50](https://github.com/zhaqian21/adaptive-ttc-lab/pull/50)",
@@ -355,8 +362,13 @@ def run(framework, e2, e1_path, parquet, output):
                "questions": N, "new_questions": N - HISTORICAL, "historical_questions": HISTORICAL,
                "historical_reordered_option_questions": len(reordered),
                "step_aggregation": {"stop5-min": "minimum", "stop5-mean": "arithmetic mean",
-                                    "stop3-cap5-min": "minimum"},
+                                    "stop3-cap5-min": "minimum", "stop3-cap10-min": "minimum",
+                                    "stop5-cap5-min": "minimum"},
                "compressed_budget": {"agreement_stop": COMPRESSED_STOP, "max_candidates": COMPRESSED_CAP},
+               "budget_ablation": {
+                   "stop3-cap10-min": {"agreement_stop": COMPRESSED_STOP, "max_candidates": CAP},
+                   "stop5-cap5-min": {"agreement_stop": WINDOW, "max_candidates": COMPRESSED_CAP},
+               },
                "vote_gate": {"pull_request": 50, "commit": GATE_COMMIT,
                              "selection": "at most 1 percentage point below full PRM on the 1400-question pool",
                              "thresholds": {pair: {"minimum_leading_votes": lead, "minimum_vote_margin": margin}

@@ -24,11 +24,23 @@
   "step_aggregation": {
     "stop5-min": "minimum",
     "stop5-mean": "arithmetic mean",
-    "stop3-cap5-min": "minimum"
+    "stop3-cap5-min": "minimum",
+    "stop3-cap10-min": "minimum",
+    "stop5-cap5-min": "minimum"
   },
   "compressed_budget": {
     "agreement_stop": 3,
     "max_candidates": 5
+  },
+  "budget_ablation": {
+    "stop3-cap10-min": {
+      "agreement_stop": 3,
+      "max_candidates": 10
+    },
+    "stop5-cap5-min": {
+      "agreement_stop": 5,
+      "max_candidates": 5
+    }
   },
   "vote_gate": {
     "pull_request": 50,
