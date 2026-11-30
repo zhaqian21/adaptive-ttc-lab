@@ -1,4 +1,4 @@
-"""Replay early stopping and vote-gated scoring on the complete PR #59 pools."""
+"""Replay early stopping, vote-gated scoring, and adaptive sampling on PR #59 pools."""
 
 import argparse
 from collections import Counter
@@ -23,6 +23,8 @@ CAP = 10
 WINDOW = 5
 COMPRESSED_STOP = 3
 COMPRESSED_CAP = 5
+SCORE_GAP = 0.05
+SCORE_GAP_SWEEP = (0.02, SCORE_GAP, 0.10, 0.20, 0.40)
 AC_THRESHOLD = 0.95
 PAIRS = {
     "qwen-dprm": "Qwen + dPRM", "qwen-versa": "Qwen + VersaPRM",
@@ -37,6 +39,7 @@ METHODS = {
     "stop3-cap5-min": "三条早停＋最多五条＋PRM 最低步分",
     "stop3-cap10-min": "三条早停＋最多十条＋PRM 最低步分",
     "stop5-cap5-min": "五条早停＋最多五条＋PRM 最低步分",
+    "stop3-score-gap-min": "三条早停＋按分差补样（0.05）",
 }
 # The PR #50 operating points also frozen for transfer in the GPQA study.
 FROZEN_GATES = {"qwen-dprm": (0, 5), "qwen-versa": (7, 0), "llama-dprm": (0, 4), "llama-versa": (0, 3)}
@@ -167,6 +170,19 @@ def ac(answers):
     return majority(answers), CAP, "vote-at-cap"
 
 
+def answer_score_gap(candidates):
+    """Measure the gap between the best trajectories for two distinct valid answers."""
+    best_by_answer = {}
+    for candidate in candidates:
+        answer, scores = candidate["answer"], candidate["step_scores"]
+        if answer and scores:
+            score = min(scores)
+            best_by_answer[answer] = max(score, best_by_answer.get(answer, score))
+    best_scores = sorted(best_by_answer.values(), reverse=True)
+    gap = best_scores[0] - best_scores[1] if len(best_scores) >= 2 else None
+    return gap, len(best_scores)
+
+
 def decisions(row, candidates, thresholds):
     answers = [candidate["answer"] for candidate in candidates]
     count = len(answers)
@@ -210,13 +226,24 @@ def decisions(row, candidates, thresholds):
     else:
         best_five = max(range(COMPRESSED_CAP), key=lambda i: rank(i, min))
         cap_at_five = outcome(best_five, COMPRESSED_CAP, "prm", True)
+    if stop_at_three:
+        adaptive = stop_at_three
+        score_gap, distinct_scored = None, None
+    else:
+        score_gap, distinct_scored = answer_score_gap(candidates[:COMPRESSED_CAP])
+        if score_gap is not None and score_gap <= SCORE_GAP:
+            adaptive = {**reference, "route": "prm-extended-to-ten"}
+        else:
+            adaptive = {**cap_at_five, "route": "prm-at-five"}
     return {"esc": outcome(*esc(answers)), "ac": outcome(*ac(answers)),
             "stop5-vote": vote, "stop5-mean": average, "stop5-min": reference,
             "stop5-gate-min": {**gated, "leading_votes": leading, "runner_up_votes": runner_up,
                                "vote_margin": margin},
             "stop3-cap5-min": stop_at_three or cap_at_five,
             "stop3-cap10-min": stop_at_three or reference,
-            "stop5-cap5-min": cap_at_five}
+            "stop5-cap5-min": cap_at_five,
+            "stop3-score-gap-min": {**adaptive, "score_gap_at_five": score_gap,
+                                    "distinct_scored_answers_at_five": distinct_scored}}
 
 
 def metrics(combination, method, rows):
@@ -226,7 +253,30 @@ def metrics(combination, method, rows):
             "accuracy": totals["correct"] / count, "total_tokens": sum(totals[k] for k in TOKENS)}
 
 
-def write_report(output, table):
+def sweep_score_gaps(pair, results):
+    for threshold in SCORE_GAP_SWEEP:
+        outcomes = []
+        expanded = 0
+        for result in results:
+            rules = result["outcomes"]
+            gap = rules["stop3-score-gap-min"]["score_gap_at_five"]
+            if gap is not None and gap <= threshold:
+                outcomes.append(rules["stop3-cap10-min"])
+                expanded += 1
+            else:
+                outcomes.append(rules["stop3-cap5-min"])
+        yield {**metrics(pair, "stop3-score-gap-min", outcomes),
+               "score_gap_threshold": threshold, "expanded_questions": expanded}
+
+
+def write_comparison(path, table):
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=table[0], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(table)
+
+
+def write_report(output, table, score_gap_table):
     totals = {(r["combination"], r["method"]): r for r in table}
 
     def cell(row):
@@ -252,6 +302,18 @@ def write_report(output, table):
         lines.append(f"| {label} | {lead} / {margin} | {100 * delta / N:+.2f} / {delta:+,} | "
                      f"{saved_tokens:,}（{saved_tokens / full['total_tokens']:.2%}） | "
                      f"{saved_calls:,}（{saved_calls / full['prm_calls']:.2%}） |")
+    lines += ["", "## 三条早停后按 PRM 分差补样", "",
+              "主表使用预设阈值 0.05。以下为全量同池回放的阈值对照，"
+              "正确率变化和开销节省均相对 3/10。", "",
+              "| 组合 | 分差阈值 | 补到十条的题 | 正确率 | 正确率变化（百分点） | 节省总 token | 节省 PRM 调用 |",
+              "|---|---:|---:|---:|---:|---:|---:|"]
+    for row in score_gap_table:
+        pair = row["combination"]
+        full = totals[pair, "stop3-cap10-min"]
+        lines.append(f"| {PAIRS[pair]} | {row['score_gap_threshold']:.2f} | {row['expanded_questions']:,} | "
+                     f"{row['accuracy']:.2%} | {100 * (row['correct'] - full['correct']) / N:+.2f} | "
+                     f"{1 - row['total_tokens'] / full['total_tokens']:.2%} | "
+                     f"{1 - row['prm_calls'] / full['prm_calls']:.2%} |")
     lines += [
         "", "## 数据与规则", "",
         "- 新增 10,632 题使用 [PR #59](https://github.com/zhaqian21/adaptive-ttc-lab/pull/59) 的有序候选。"
@@ -268,6 +330,10 @@ def write_report(output, table):
         "前三条有分歧的题在原实验中均已生成完整十条并保存评分，可以按前五条的生成和 PRM 用量精确回放。",
         "- 3/10 对照只把一致检查提前到第三条，其余题补到十条。5/5 保留五条一致检查，"
         "前五条有分歧时直接从这五条里按 PRM 最低步分选优。两组分别测提前早停和压低候选上限。",
+        "- 分差补样先检查前三条有效答案是否一致。分歧时给前五条打分，每条取最低步分，"
+        "每个有效答案取其最高轨迹分。只有至少两个答案有分且前两名分差不超过阈值，才补到十条。"
+        "扩样只计入第六到第十条的新 PRM 调用，沿用前五条分数。"
+        "选优和平分规则与 3/10 一致。阈值结果均来自同一份题单，开销为回放统计。",
         "- 票差方案在前五条一致时直接返回。分歧题完成十条后，领先票数和票差同时满足门槛才用多数票。"
         "只有一个有效选项时第二名记零票。阈值沿用在 1,400 题上选择、用于跨题集迁移的「最多低 1 个百分点」四组阈值。"
         "全量题单原样复用阈值。[PR #50](https://github.com/zhaqian21/adaptive-ttc-lab/pull/50)",
@@ -280,7 +346,8 @@ def write_report(output, table):
         f"curl -fL 'https://raw.githubusercontent.com/zhaqian21/adaptive-ttc-lab/{FULL_E1}/experiments/general-ttc/results/mmlu-pro-full-e1/predictions-full.jsonl.gz' -o e1-predictions-full.jsonl.gz",
         "python experiments/general-ttc/mmlu-full-e2/replay_vote_baselines.py --e1 e1-predictions-full.jsonl.gz --parquet mmlu-pro-test.parquet --output-dir replay-output",
         "```", "",
-        "[全表 CSV](comparison.csv) 含精确 token 分项。[来源和规则](sources.json) 记录固定版本。"
+        "[全表 CSV](comparison.csv) 含精确 token 分项。[分差阈值 CSV](score_gap_sweep.csv) 含扩样题数和各阈值开销。"
+        "[来源和规则](sources.json) 记录固定版本。"
         "[SHA256SUMS](SHA256SUMS) 复核全部输出。四份逐题归档各含 12,032 条，"
         "记录候选顺序、E1 预测和各策略的选答、正确性及开销。", "",
         " · ".join(f"[{label}]({pair}.jsonl.gz)" for pair, label in PAIRS.items()), "",
@@ -313,6 +380,7 @@ def run(framework, e2, e1_path, parquet, output):
     reference = json.loads(checked(e2 / "summary.json", index["summary.json"]))
     expected = {r["pair"]: r for r in reference["overall"] if r["cohort"] == "combined-12032"}
     table = [metrics(model, "e1", [row[model] for row in e1]) for model in ("qwen", "llama")]
+    score_gap_table = []
     reordered = set()
     output.mkdir(parents=True, exist_ok=True)
     for pair in PAIRS:
@@ -350,12 +418,11 @@ def run(framework, e2, e1_path, parquet, output):
         if any(average[k] != minimum[k] for k in COST):
             raise ValueError(f"Step aggregation changed the inference cost: {pair}")
         table.extend(rows)
+        score_gap_table.extend(sweep_score_gaps(pair, results))
         write_jsonl(output / f"{pair}.jsonl.gz", results)
-    with (output / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=table[0], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(table)
-    write_report(output, table)
+    write_comparison(output / "comparison.csv", table)
+    write_comparison(output / "score_gap_sweep.csv", score_gap_table)
+    write_report(output, table, score_gap_table)
     write_json(output / "sources.json", {"e1_pr": 56, "e1_commit": FULL_E1, "e1_predictions_sha256": E1_SHA,
                "e2_pr": 59, "e2_commit": FULL_E2, "e2_manifest_sha256": E2_INDEX, "history": HISTORY,
                "official_revision": DATASET, "official_parquet_sha256": DATASET_SHA,
@@ -363,18 +430,25 @@ def run(framework, e2, e1_path, parquet, output):
                "historical_reordered_option_questions": len(reordered),
                "step_aggregation": {"stop5-min": "minimum", "stop5-mean": "arithmetic mean",
                                     "stop3-cap5-min": "minimum", "stop3-cap10-min": "minimum",
-                                    "stop5-cap5-min": "minimum"},
+                                    "stop5-cap5-min": "minimum", "stop3-score-gap-min": "minimum"},
                "compressed_budget": {"agreement_stop": COMPRESSED_STOP, "max_candidates": COMPRESSED_CAP},
                "budget_ablation": {
                    "stop3-cap10-min": {"agreement_stop": COMPRESSED_STOP, "max_candidates": CAP},
                    "stop5-cap5-min": {"agreement_stop": WINDOW, "max_candidates": COMPRESSED_CAP},
                },
+               "score_gap_gate": {"agreement_stop": COMPRESSED_STOP, "first_scored_prefix": COMPRESSED_CAP,
+                                  "max_candidates": CAP, "default_threshold": SCORE_GAP,
+                                  "threshold_sweep": SCORE_GAP_SWEEP,
+                                  "gap": "best minus second-best distinct valid answer, maximum trajectory score per answer",
+                                  "expand_if": "at least two valid scored answers and gap <= threshold",
+                                  "reuse_prefix_scores": True},
                "vote_gate": {"pull_request": 50, "commit": GATE_COMMIT,
                              "selection": "at most 1 percentage point below full PRM on the 1400-question pool",
                              "thresholds": {pair: {"minimum_leading_votes": lead, "minimum_vote_margin": margin}
                                             for pair, (lead, margin) in FROZEN_GATES.items()}},
                "max_candidates": CAP, "window": WINDOW, "ac_threshold": AC_THRESHOLD})
-    names = sorted(["README.md", "sources.json", "comparison.csv", *(f"{p}.jsonl.gz" for p in PAIRS)])
+    names = sorted(["README.md", "sources.json", "comparison.csv", "score_gap_sweep.csv",
+                    *(f"{p}.jsonl.gz" for p in PAIRS)])
     (output / "SHA256SUMS").write_bytes("".join(
         f"{sha256((output / name).read_bytes()).hexdigest()}  {name}\n" for name in names).encode())
     print(f"Verified {N * len(PAIRS):,} paired questions and wrote {len(table)} conditions.")

@@ -26,7 +26,8 @@
     "stop5-mean": "arithmetic mean",
     "stop3-cap5-min": "minimum",
     "stop3-cap10-min": "minimum",
-    "stop5-cap5-min": "minimum"
+    "stop5-cap5-min": "minimum",
+    "stop3-score-gap-min": "minimum"
   },
   "compressed_budget": {
     "agreement_stop": 3,
@@ -41,6 +42,22 @@
       "agreement_stop": 5,
       "max_candidates": 5
     }
+  },
+  "score_gap_gate": {
+    "agreement_stop": 3,
+    "first_scored_prefix": 5,
+    "max_candidates": 10,
+    "default_threshold": 0.05,
+    "threshold_sweep": [
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.4
+    ],
+    "gap": "best minus second-best distinct valid answer, maximum trajectory score per answer",
+    "expand_if": "at least two valid scored answers and gap <= threshold",
+    "reuse_prefix_scores": true
   },
   "vote_gate": {
     "pull_request": 50,
