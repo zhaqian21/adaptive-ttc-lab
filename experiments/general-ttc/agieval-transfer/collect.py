@@ -78,6 +78,14 @@ def make_messages(row):
             {"role": "user", "content": question_prompt(row) + "\n\n\n" + INSTRUCTION}]
 
 
+def parse_completion(question, text):
+    steps, answer = parse(text, len(question["options"]))
+    if answer is not None:
+        option = question["options"][ascii_uppercase.index(answer)]
+        steps += (f"The answer is ({answer}) {option}.",)
+    return steps, answer
+
+
 def candidate_seed(seed, qid, index):
     return int.from_bytes(sha256(f"{seed}:{qid}:direct:{index}".encode()).digest()[:4], "big") % (2 ** 31)
 
@@ -139,7 +147,7 @@ def generation_probe(engine, tokenized, special, params, output):
     write(output, {"checks": checks})
 
 
-def collect(job, name):
+def collect(job, name, *, messages=make_messages, parse_output=parse_completion):
     from vllm import LLM, SamplingParams
 
     config, questions = load_job(job)
@@ -177,7 +185,7 @@ def collect(job, name):
                          logprobs_mode="raw_logprobs", enable_prefix_caching=True, generation_config="vllm")
             tokenizer = engine.get_tokenizer()
             special = set(tokenizer.all_special_ids)
-            renders = {row["id"]: list(tokenizer.apply_chat_template(make_messages(row), tokenize=True,
+            renders = {row["id"]: list(tokenizer.apply_chat_template(messages(row), tokenize=True,
                                                                     add_generation_prompt=True, return_dict=False))
                        for row in questions}
             if max(map(len, renders.values())) + config["generation"]["max_tokens"] > 8192:
@@ -197,10 +205,7 @@ def collect(job, name):
             candidate = result.outputs[0]
             tokens = list(candidate.token_ids)
             packed = pack_logprobs(tokens, candidate.logprobs)
-            steps, answer = parse(candidate.text, len(question["options"]))
-            if answer is not None:
-                option = question["options"][ascii_uppercase.index(answer)]
-                steps += (f"The answer is ({answer}) {option}.",)
+            steps, answer = parse_output(question, candidate.text)
             if list(result.prompt_token_ids) != renders[qid]:
                 raise ValueError(f"Unexpected vLLM prompt IDs: {qid}")
             records.append({
@@ -220,12 +225,12 @@ def collect(job, name):
     write(output / "complete.json", {"candidates": progress, "seconds_this_invocation": time.monotonic() - t0})
 
 
-def score(job, name):
+def score(job, name, *, prompt=question_prompt):
     from prm_batch import batch_scores, encode_steps, tune
 
     config, questions = load_job(job)
     scorer = None
-    prompts = {row["id"]: question_prompt(row) for row in questions}
+    prompts = {row["id"]: prompt(row) for row in questions}
     model_path = config["scorers"][name]
     count = len(questions) * config["k"]
     for model in config["generators"]:
