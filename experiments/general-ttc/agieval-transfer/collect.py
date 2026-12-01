@@ -221,6 +221,8 @@ def collect(job, name):
 
 
 def score(job, name):
+    from prm_batch import batch_scores, encode_steps, tune
+
     config, questions = load_job(job)
     scorer = None
     prompts = {row["id"]: question_prompt(row) for row in questions}
@@ -256,15 +258,37 @@ def score(job, name):
                 else:
                     raise ValueError(f"Unknown PRM: {name}")
                 freeze(job / "scores" / name / "assets.json", scorer.manifest)
+                profile_path = job / "scores" / name / "batch-profile.json"
+                if profile_path.exists():
+                    profile = read(profile_path)
+                else:
+                    samples = []
+                    for generator in config["generators"]:
+                        paths = sorted((job / "generation" / generator).glob("[0-9]*/rows.jsonl.gz"))
+                        for start in (0, len(paths) // 4, len(paths) // 2, 3 * len(paths) // 4, len(paths) - 1):
+                            eligible = [r for r in read_rows(paths[start]) if r["steps"]]
+                            for row in eligible[::max(1, len(eligible) // 8)][:8]:
+                                samples.append((prompts[row["id"]], row["steps"]))
+                    profile = tune(scorer, name, samples)
+                    write(profile_path, profile)
+                    print(f"{name} batch probe {json.dumps(profile, separators=(',', ':'))}", flush=True)
+                chosen = profile["chosen"]
+            if chosen:
+                encoded = [encode_steps(scorer, name, prompts[row["id"]], row["steps"]) if row["steps"] else None
+                           for row in generated]
+                scores = batch_scores(scorer, name, encoded, chosen["budget"], chosen["max_sequences"])
+            else:
+                scores = [scorer.score(prompts[row["id"]], row["steps"]) if row["steps"]
+                          else {"step_scores": [], "input_tokens": 0} for row in generated]
             results = []
-            for row in generated:
+            for row, reply in zip(generated, scores):
                 steps = row["steps"]
-                reply = scorer.score(prompts[row["id"]], steps) if steps else {"step_scores": [], "input_tokens": 0}
                 values = reply["step_scores"]
                 if len(values) != len(steps) or any(not math.isfinite(v) or not 0 <= v <= 1 for v in values):
                     raise ValueError(f"Invalid PRM result: {row['id']}/{row['index']}")
                 results.append({"id": row["id"], "index": row["index"], "step_scores": values,
                                 "prm_input_tokens": reply["input_tokens"], "prm_calls": int(bool(steps)),
+                                "scoring_backend": "batched" if chosen else "single",
                                 "steps_sha256": sha256(encode(steps)).hexdigest()})
             write_rows(destination, results)
             done += len(results)

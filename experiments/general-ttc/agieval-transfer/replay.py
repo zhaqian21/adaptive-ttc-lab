@@ -201,7 +201,10 @@ def run(job, compact=None, output=None):
                                     "confidence_reference_pr": 64, "questions": len(questions),
                                     "framework": {f.name: sha_file(f) for f in sorted((job / "framework").glob("*.py"))},
                                     "environment": [read(job / "generation" / model / "config.json") for model in config["generators"]],
-                                    "scoring": {name: read(job / "scores" / name / "assets.json") for name in config["scorers"]}}
+                                    "scoring": {name: read(job / "scores" / name / "assets.json") for name in config["scorers"]},
+                                    "scoring_profiles": {name: read(job / "scores" / name / "batch-profile.json")
+                                                         for name in config["scorers"]
+                                                         if (job / "scores" / name / "batch-profile.json").exists()}}
     if sources["run"] != config:
         raise ValueError("Compact replay generation configuration differs")
     write(output / "sources.json", {**sources, "matched": matched})
