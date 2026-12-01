@@ -1,0 +1,117 @@
+{
+  "dataset": "MMLU-Pro test",
+  "input_archives": {
+    "mmlu-pro-full-e2-reasc-expanded-budgets": [
+      "9f180cf54295674d8563ae1fe99f498efaf3d4d1",
+      "5640ddff8e6f48c3f9404bcd29a599c94129642834f8ac926649f78e5981deb9"
+    ],
+    "mmlu-pro-full-e2-fixed-k-sweep": [
+      "727334bed5056f70f7ea605bdb0703b6b030fb13",
+      "78af9041b990c62f26079914f77f8082aacc3c4afff0c1134e7037c634825a47"
+    ],
+    "mmlu-pro-full-e2-same-pool-ablation": [
+      "1520753d5e2a5aecab5c53d16e0d5a284025753e",
+      "84f248f4e1f166f03db31079240fcf49e93103e594ac14a263989fcd8c90fc49"
+    ]
+  },
+  "questions_per_split": {
+    "calibration": 1400,
+    "remaining": 10632,
+    "all": 12032
+  },
+  "calibration_origin": "reused-online",
+  "original_posterior_threshold": 0.95,
+  "minimum_support": 2,
+  "weight_cap": 3.0,
+  "weight_scale": 0.7,
+  "normalization": {
+    "qwen-dprm": {
+      "mean": 8.920085097499632,
+      "std": 2.9717962502197612
+    },
+    "llama-dprm": {
+      "mean": 5.844127066062079,
+      "std": 1.415221664917535
+    },
+    "qwen-versa": {
+      "mean": 8.907037391299067,
+      "std": 2.9635838949713094
+    },
+    "llama-versa": {
+      "mean": 5.850640329772254,
+      "std": 1.4158014682613131
+    }
+  },
+  "token_match": {
+    "qwen-dprm": {
+      "target_calibration_savings": 4462585,
+      "matched": {
+        "all-opposition": {
+          "threshold": 0.9478990625047268,
+          "saved_tokens": 4457331
+        },
+        "cap-three": {
+          "threshold": 0.9488137370573205,
+          "saved_tokens": 4460203
+        },
+        "no-floor": {
+          "threshold": 0.9010233262086148,
+          "saved_tokens": 4463364
+        }
+      }
+    },
+    "llama-dprm": {
+      "target_calibration_savings": 4179214,
+      "matched": {
+        "all-opposition": {
+          "threshold": 0.9468411149382714,
+          "saved_tokens": 4180091
+        },
+        "cap-three": {
+          "threshold": 0.947689092905075,
+          "saved_tokens": 4180955
+        },
+        "no-floor": {
+          "threshold": 0.9471243586561019,
+          "saved_tokens": 4182005
+        }
+      }
+    },
+    "qwen-versa": {
+      "target_calibration_savings": 4399500,
+      "matched": {
+        "all-opposition": {
+          "threshold": 0.9428376930931534,
+          "saved_tokens": 4393843
+        },
+        "cap-three": {
+          "threshold": 0.9468590190675842,
+          "saved_tokens": 4397563
+        },
+        "no-floor": {
+          "threshold": 0.9028707502429315,
+          "saved_tokens": 4398943
+        }
+      }
+    },
+    "llama-versa": {
+      "target_calibration_savings": 4068810,
+      "matched": {
+        "all-opposition": {
+          "threshold": 0.9492538038618128,
+          "saved_tokens": 4072111
+        },
+        "cap-three": {
+          "threshold": 0.9486983251240476,
+          "saved_tokens": 4067843
+        },
+        "no-floor": {
+          "threshold": 0.9480796095782418,
+          "saved_tokens": 4069839
+        }
+      }
+    }
+  },
+  "new_generation_calls": 0,
+  "new_prm_calls": 0
+}

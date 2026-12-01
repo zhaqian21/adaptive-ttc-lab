@@ -29,7 +29,7 @@ WEIGHTED_POSTERIOR = 0.95
 MIN_SUPPORT = 2
 
 
-def weighted_check(answers, weights):
+def weighted_check(answers, weights, *, compare_all=False):
     shares = Counter()
     support = Counter()
     for answer, weight in zip(answers, weights):
@@ -39,9 +39,10 @@ def weighted_check(answers, weights):
     if not shares:
         return {"leader": None, "support": 0, "posterior": None, "early": False}
     leader, top = shares.most_common(1)[0]
-    runner_up = max((score for answer, score in shares.items() if answer != leader), default=0)
+    other_weights = [score for answer, score in shares.items() if answer != leader]
+    opposition = sum(other_weights) if compare_all else max(other_weights, default=0)
     # At 0.5 the Beta survival probability equals the swapped-shape CDF.
-    posterior = float(betainc(1 + runner_up, 1 + top, 0.5))
+    posterior = float(betainc(1 + opposition, 1 + top, 0.5))
     return {"leader": leader, "support": support[leader], "posterior": posterior,
             "early": support[leader] >= MIN_SUPPORT and posterior >= WEIGHTED_POSTERIOR}
 
