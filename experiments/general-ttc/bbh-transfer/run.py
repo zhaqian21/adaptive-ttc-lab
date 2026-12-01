@@ -14,7 +14,10 @@ import publish
 import replay
 
 
-FINAL = re.compile(r"(?:FINAL(?:\s+ANSWER)?|ANSWER)\s*:\s*(.+)", re.IGNORECASE)
+FINAL = re.compile(
+    r"(?:(?:line|step)\s+\d+\s*:\s*|[-*]\s+|\d+[.)]\s+)?\**"
+    r"(?:FINAL(?:\s+ANSWER)?|ANSWER)\**\s*:\s*\**(.+?)\**", re.IGNORECASE,
+)
 STEP = re.compile(r"^step\s*(?:\d+)?\s*:\s*", re.IGNORECASE)
 INSTRUCTIONS = {
     "option-letter": "an option letter such as A or B",
@@ -146,11 +149,28 @@ def verify_smoke(job):
             raise ValueError("Model produced no valid candidate for at least one task")
 
 
+def reparse_smoke(job):
+    _, questions = collect.load_job(job)
+    by_id = {row["id"]: row for row in questions}
+    for path in sorted((job / "generation").glob("*/*/rows.jsonl.gz")):
+        records = list(collect.read_rows(path))
+        changed = False
+        for row in records:
+            steps, answer = parse_output(by_id[row["id"]], row["text"])
+            if (list(steps), answer) != (row["steps"], row["answer"]):
+                row.update(steps=steps, answer=answer)
+                changed = True
+        if changed:
+            collect.write_rows(path, records)
+
+
 def run(args):
     job = args.job
     if args.stage == "generate":
         collect.collect(job, args.name, messages=messages, parse_output=parse_output)
     elif args.stage == "score":
+        if job.name == "smoke" and args.name == "dprm" and not (job / "scores" / "dprm").exists():
+            reparse_smoke(job)
         collect.score(job, args.name, prompt=prompt)
     elif args.stage == "check":
         verify_smoke(job)

@@ -51,6 +51,13 @@ def canonical_answer(value, row):
     value = value.rstrip(".").casefold()
     if kind == "integer":
         return str(int(value)) if re.fullmatch(r"[+-]?[0-9]{1,64}", value) else None
+    if row["category"] == "sports_understanding":
+        value = {"plausible": "yes", "implausible": "no", "unplausible": "no"}.get(value, value)
+    if row["category"] == "web_of_lies":
+        person = re.search(r"\bdoes ([\w-]+) tell the truth\?\s*$", row["question"], re.IGNORECASE)
+        statement = re.fullmatch(r"([\w-]+) (tells the truth|lies|tells a lie|does not tell the truth)", value)
+        if person and statement and person[1].casefold() == statement[1]:
+            value = "yes" if statement[2] == "tells the truth" else "no"
     return value if value in ENUMS[row["category"]] else None
 
 
