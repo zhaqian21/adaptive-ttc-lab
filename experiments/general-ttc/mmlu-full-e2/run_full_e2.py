@@ -1,7 +1,6 @@
 """Queue four MMLU-Pro E2 extensions after the full E1 generation."""
 
 import argparse
-import fcntl
 import hashlib
 import importlib.util
 import json
@@ -76,6 +75,8 @@ def plan(project, e1):
 
 
 def run(args):
+    import fcntl
+
     project, e1, runtime = (p.resolve() for p in (args.project, args.e1, args.runtime))
     framework, transfer, manifest, historical = plan(project, e1)
     manifest_sha = digest(manifest)
