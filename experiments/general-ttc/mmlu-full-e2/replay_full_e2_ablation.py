@@ -40,6 +40,10 @@ METHODS = {
     "adaptive": "按需加样（0.20）",
 }
 SCORE_GAP = 0.20
+LOWEST_TWO = "stop5-lowest-two"
+LOWEST_TWO_LABEL = "五条一致早停＋最低两步均值"
+PR_51 = "bf300104e3d9d83cc25dbd1c7f001cc1b2bcb641"
+PR_62 = "1520753d5e2a5aecab5c53d16e0d5a284025753e"
 N = 12032
 PINNED_RESULTS = "experiments/general-ttc/results"
 TOKENS = ("input_tokens", "output_tokens", "prm_input_tokens")
@@ -167,7 +171,11 @@ def merge_candidates(base, continued, original):
     return all_candidates
 
 
-def evaluate(gold, candidates):
+def lowest_two_mean(scores):
+    return fmean(sorted(scores)[:2])
+
+
+def evaluate(gold, candidates, *, include_lowest_two=False):
     answers = [c["answer"] for c in candidates]
     agree5 = bool(answers[0]) and answers[:5] == [answers[0]] * 5
     agree3 = bool(answers[0]) and answers[:3] == [answers[0]] * 3
@@ -180,7 +188,7 @@ def evaluate(gold, candidates):
             counts = Counter(a for a in answers[:size] if a)
             selected = answers.index(max(counts, key=counts.get)) if counts else None
         else:
-            aggregate = min if method == "min" else fmean
+            aggregate = {"min": min, "mean": fmean, "lowest-two": lowest_two_mean}[method]
 
             def rank(i):
                 c = prefix[i]
@@ -218,6 +226,9 @@ def evaluate(gold, candidates):
                     else variant(5, "min", "prm-at-five"))
     outcomes["adaptive"] = {**adaptive, "score_gap_at_five": gap,
                             "distinct_scored_answers_at_five": None if agree3 else len(scores)}
+    if include_lowest_two:
+        outcomes[LOWEST_TWO] = (variant(5, "lowest-two", "agreement") if agree5
+                                else variant(10, "lowest-two", "lowest-two"))
     return outcomes
 
 
@@ -232,8 +243,8 @@ def verify_outcomes(base, continued, outcomes):
             raise ValueError(f"{label} selected trajectory differs: {base['question_id']}")
 
 
-def totals(pair, table):
-    for name in METHODS:
+def totals(pair, table, methods=METHODS):
+    for name in methods:
         cases = [row["outcomes"][name] for row in table]
         sums = {k: sum(r[k] for r in cases) for k in ("correct", *COST)}
         yield {"pair": pair, "method": name, "questions": len(cases), **sums,
@@ -250,7 +261,7 @@ def write_rows(path, table):
                 archive.write((json.dumps(row, separators=(",", ":")) + "\n").encode())
 
 
-def write_report(path, table):
+def write_report(path, table, methods=METHODS):
     def cell(row):
         return f"{row['accuracy']:.2%}（{row['correct']:,}） / {row['total_tokens']:,} / {row['prm_calls']:,}"
 
@@ -259,8 +270,8 @@ def write_report(path, table):
         "四个模型组合均为 12,032 题。每组策略按原候选顺序读取同一批十条候选和已保存步分。",
         "每格依次为正确率（答对题数）、总 token 和 PRM 调用数。总 token 合计生成输入、生成输出和 PRM 输入。",
         "耗时属于在线推理指标，本表统计离线回放的候选用量。", "",
-        "| 模型组合 | " + " | ".join(METHODS.values()) + " |",
-        "|---|" + "---:|" * len(METHODS),
+        "| 模型组合 | " + " | ".join(methods.values()) + " |",
+        "|---|" + "---:|" * len(methods),
     ]
     for pair, name in PAIRS.items():
         lines.append("| " + " | ".join([name, *(cell(row) for row in table if row["pair"] == pair)]) + " |")
@@ -270,8 +281,19 @@ def write_report(path, table):
         "按需加样在前三条有效答案一致时早停。其余给前五条打分，每个有效答案保留最高轨迹分。",
         "前两名不同答案的分差不超过 0.20 才补到十条，复用已打分的前五条。只有一个或没有带分的有效答案时停在五条。",
         "", "逐题复核五条早停＋最低步分与 PR #59 一致、固定十条＋最低步分与补跑归档一致。",
-        "逐题文件记录七组预测、选中候选索引、候选数量和 token 分项。[汇总 CSV](comparison.csv) · [版本与输入](sources.json)",
+        f"逐题文件记录 {len(methods)} 种策略的预测、选中候选索引、候选数量和 token 分项。"
+        "[汇总 CSV](comparison.csv) · [版本与输入](sources.json)",
         "", " · ".join(f"[{name}]({pair}.jsonl.gz)" for pair, name in PAIRS.items()), "",
+    ]
+    if LOWEST_TWO in methods:
+        lines += [
+            "最低两步均值沿用 [PR #51](https://github.com/zhaqian21/adaptive-ttc-lab/pull/51)。"
+            "每条轨迹取分数最低的两步求平均，只有一步时用该步分。"
+            "沿用前五条有效答案一致则跳过 PRM 的规则，分歧题从十条按新聚合分选优。"
+            "其余七组逐题回放结果与 [PR #62](https://github.com/zhaqian21/adaptive-ttc-lab/pull/62) 一致。", "",
+        ]
+    extra_flag = " --include-lowest-two" if LOWEST_TWO in methods else ""
+    lines += [
         "## 复现", "",
         "从仓库根目录执行回放脚本，使用 PyArrow。题单用同版本官方 Parquet，补跑提交填入 sources.json 中的值。",
         "历史预测可从 GitHub 固定提交下载，下载后会先校验。", "",
@@ -280,7 +302,7 @@ def write_report(path, table):
         "python experiments/general-ttc/mmlu-full-e2/replay_full_e2_ablation.py \\",
         "  --baseline \"$r/mmlu-pro-full-e2-stop5-min\" --continuation \"$r/mmlu-pro-full-e2-no-stop\" \\",
         "  --history \"$r\" --parquet mmlu-pro-test.parquet --frozen \"$r/mmlu-pro-1400/mmlu-pro-1400.json.gz\" \\",
-        "  --continuation-commit \"$CONTINUATION_COMMIT\" --output replay-output",
+        f"  --continuation-commit \"$CONTINUATION_COMMIT\" --output replay-output{extra_flag}",
         "~~~", "",
     ]
     path.write_text("\n".join(lines), encoding="utf-8")
@@ -306,6 +328,7 @@ def run(args):
     if not args.check:
         args.output.mkdir(parents=True, exist_ok=True)
     report = []
+    methods = {**METHODS, LOWEST_TWO: LOWEST_TWO_LABEL} if args.include_lowest_two else METHODS
     for pair in PAIRS:
         name = f"runs/{pair}/predictions.jsonl.gz"
         original = rows(checked(args.baseline / name, base_checksums[name]))
@@ -338,7 +361,7 @@ def run(args):
                 continued = {**base, "baseline_early_stopped": False, "baseline_prediction": base["prediction"],
                              "baseline_correct": base["correct"]}
             candidates = merge_candidates(base, continued, past)
-            outcomes = evaluate(base["gold"], candidates)
+            outcomes = evaluate(base["gold"], candidates, include_lowest_two=args.include_lowest_two)
             verify_outcomes(base, continued, outcomes)
             results.append({"question_id": qid, "task_id": task_id, "category": base["category"], "gold": base["gold"],
                             "origin": base["origin"], "prior_early_stopped": base["early_stopped"], "outcomes": outcomes})
@@ -348,16 +371,16 @@ def run(args):
               f"{sum(r['prior_early_stopped'] for r in results):,} completed continuations", flush=True)
         if not args.check:
             assert len(results) == N
-            report.extend(totals(pair, results))
+            report.extend(totals(pair, results, methods))
             write_rows(args.output / f"{pair}.jsonl.gz", results)
     if args.check:
         return
-    assert len(report) == 28
+    assert len(report) == len(PAIRS) * len(methods)
     with (args.output / "comparison.csv").open("w", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=report[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(report)
-    write_report(args.output / "README.md", report)
+    write_report(args.output / "README.md", report, methods)
     identifiers = {
         "dataset": "MMLU-Pro test", "questions": N, "parquet_sha256": PARQUET_SHA, "frozen_1400_sha256": FROZEN_SHA,
         "baseline_commit": BASELINE, "baseline_manifest_sha256": BASELINE_INDEX, "historical_archives": HISTORY,
@@ -368,6 +391,11 @@ def run(args):
                      "gap": "maximum minimum-step trajectory score per distinct valid answer, top minus runner-up",
                      "reuse_first_five_scores": True},
     }
+    if args.include_lowest_two:
+        identifiers[LOWEST_TWO] = {
+            "reference_commit": PR_51, "prior_table_commit": PR_62, "agreement_stop": 5,
+            "max_candidates": 10, "step_aggregation": "arithmetic mean of the lowest two available steps",
+        }
     (args.output / "sources.json").write_text(json.dumps(identifiers, indent=2) + "\n", encoding="utf-8")
     names = ["README.md", "comparison.csv", "sources.json", *(f"{pair}.jsonl.gz" for pair in PAIRS)]
     (args.output / "SHA256SUMS").write_text(
@@ -382,6 +410,7 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--baseline-code", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--continuation-commit")
+    parser.add_argument("--include-lowest-two", action="store_true")
     parser.add_argument("--check", action="store_true")
     options = parser.parse_args()
     if not options.check and not options.continuation_commit:

@@ -1,0 +1,38 @@
+{
+  "dataset": "MMLU-Pro test",
+  "questions": 12032,
+  "parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "frozen_1400_sha256": "9246bdbb6f285f89babb74cbefa6cd3f8e443f79bf798130c867ab2d4b509dd0",
+  "baseline_commit": "573e3dfe0687162fb190138f9134eecb00a48494",
+  "baseline_manifest_sha256": "c2601ffdc743c78e9c5c0631cecc1d8dcf66e37486cd070833c84fd5cca838a3",
+  "historical_archives": {
+    "mmlu-pro-e2-online": [
+      "275f76459db89fab7ceca84b46d8f0373d224513",
+      "705dd2798c924d8edf2c9693b3b800ce2e5993348d388c9149e842487e9db258"
+    ],
+    "mmlu-pro-e2-transfer": [
+      "2ab98836aef79ada63fdf6d327ac1622648205d8",
+      "2f0dc7bb2c83510426f9c42e4812e4df0d9c187a413fdec7aeb4b76f1a6636f6"
+    ]
+  },
+  "continuation_commit": "22c3c00c3f66c3e75ec325bfb50cc0d75bdd47cf",
+  "continuation_manifest_sha256": "2298d78ee6026357106127911a345e8cd1ff95a089938b428a072ed5995b7199",
+  "candidate_order": "original",
+  "maximum_candidates": 10,
+  "stop5_window": 5,
+  "adaptive": {
+    "first_stop": 3,
+    "score_after": 5,
+    "maximum_candidates": 10,
+    "score_gap": 0.2,
+    "gap": "maximum minimum-step trajectory score per distinct valid answer, top minus runner-up",
+    "reuse_first_five_scores": true
+  },
+  "stop5-lowest-two": {
+    "reference_commit": "bf300104e3d9d83cc25dbd1c7f001cc1b2bcb641",
+    "prior_table_commit": "1520753d5e2a5aecab5c53d16e0d5a284025753e",
+    "agreement_stop": 5,
+    "max_candidates": 10,
+    "step_aggregation": "arithmetic mean of the lowest two available steps"
+  }
+}
