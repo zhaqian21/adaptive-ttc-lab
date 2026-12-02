@@ -1,0 +1,44 @@
+{
+  "dataset": "AGIEval v1.1",
+  "revision": "84ab72d94318290aad2e4ec820d535a95a1f7552",
+  "source_files": {
+    "sat-en": [
+      206,
+      "bdb241a8392a3fc5b74cdc1bdc8b26d1d9a8962f"
+    ],
+    "lsat-ar": [
+      230,
+      "73fc038a82ac00add8fa04b682da198ca240d8e2"
+    ],
+    "lsat-lr": [
+      510,
+      "53439675365d7c96d1422d77e591e4c9b3ec3ec6"
+    ],
+    "lsat-rc": [
+      269,
+      "d915fcec66b332c9c669ec01f2144ab1e625fbdc"
+    ],
+    "logiqa-en": [
+      651,
+      "899be252ddc80e9f2c3252d8f0667915fdb67bd8"
+    ]
+  },
+  "mmlu_pro_parquet_sha256": "0e24a191921c2f453518a537a8b2117bd137e7714d4ef1565e9ba06c1ecb9ad8",
+  "original_count": 1866,
+  "counts": {
+    "sat-en": 205,
+    "lsat-ar": 230,
+    "lsat-lr": 510,
+    "lsat-rc": 269,
+    "logiqa-en": 651
+  },
+  "excluded": [
+    {
+      "id": "agieval-sat-en-0101",
+      "method": "duplicate-agieval"
+    }
+  ],
+  "questions": 1865,
+  "deduplication": "normalized full text, exact stem with >=2 shared choices, full text word-5-gram Jaccard >=0.80",
+  "manifest_sha256": "05d764a42f0f7eeda2fcd475037712aa1bea859bb8eb3d2f3956e882f14c7e8f"
+}
