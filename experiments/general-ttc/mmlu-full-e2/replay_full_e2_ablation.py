@@ -1,4 +1,4 @@
-"""Replay seven E2 policies over the completed full MMLU-Pro candidate pools."""
+"""Replay E2 policies over the completed full MMLU-Pro candidate pools."""
 
 import argparse
 import csv
@@ -40,8 +40,19 @@ METHODS = {
     "adaptive": "按需加样（0.20）",
 }
 SCORE_GAP = 0.20
+FIXED_SIZES = range(3, 10)
+FIXED_RULES = {"vote": "多数票", "min": "PRM 最低步分"}
+FIXED_METHODS = {f"fixed{k}-{rule}": f"固定 {k} 条＋{label}"
+                 for k in FIXED_SIZES for rule, label in FIXED_RULES.items()}
+FIXED_REFERENCES = ("fixed10-vote", "fixed10-min", "stop5-min")
+PR_62 = "1520753d5e2a5aecab5c53d16e0d5a284025753e"
+PR_62_RESULTS = "mmlu-pro-full-e2-same-pool-ablation"
+PR_62_INDEX = "84f248f4e1f166f03db31079240fcf49e93103e594ac14a263989fcd8c90fc49"
+DATASET_REVISION = "b189ec765aa7ed75c8acfea42df31fdae71f97be"
 N = 12032
 PINNED_RESULTS = "experiments/general-ttc/results"
+BASELINE_PREFIX = f"{PINNED_RESULTS}/mmlu-pro-full-e2-stop5-min"
+CONTINUATION_PREFIX = f"{PINNED_RESULTS}/mmlu-pro-full-e2-no-stop"
 TOKENS = ("input_tokens", "output_tokens", "prm_input_tokens")
 COST = ("generator_calls", "prm_calls", *TOKENS)
 
@@ -167,7 +178,7 @@ def merge_candidates(base, continued, original):
     return all_candidates
 
 
-def evaluate(gold, candidates):
+def evaluate(gold, candidates, *, fixed_sizes=()):
     answers = [c["answer"] for c in candidates]
     agree5 = bool(answers[0]) and answers[:5] == [answers[0]] * 5
     agree3 = bool(answers[0]) and answers[:3] == [answers[0]] * 3
@@ -218,6 +229,9 @@ def evaluate(gold, candidates):
                     else variant(5, "min", "prm-at-five"))
     outcomes["adaptive"] = {**adaptive, "score_gap_at_five": gap,
                             "distinct_scored_answers_at_five": None if agree3 else len(scores)}
+    for size in fixed_sizes:
+        for rule in FIXED_RULES:
+            outcomes[f"fixed{size}-{rule}"] = variant(size, rule, rule)
     return outcomes
 
 
@@ -232,8 +246,8 @@ def verify_outcomes(base, continued, outcomes):
             raise ValueError(f"{label} selected trajectory differs: {base['question_id']}")
 
 
-def totals(pair, table):
-    for name in METHODS:
+def totals(pair, table, methods=METHODS):
+    for name in methods:
         cases = [row["outcomes"][name] for row in table]
         sums = {k: sum(r[k] for r in cases) for k in ("correct", *COST)}
         yield {"pair": pair, "method": name, "questions": len(cases), **sums,
@@ -283,7 +297,66 @@ def write_report(path, table):
         "  --continuation-commit \"$CONTINUATION_COMMIT\" --output replay-output",
         "~~~", "",
     ]
-    path.write_text("\n".join(lines), encoding="utf-8")
+    path.write_bytes("\n".join(lines).encode())
+
+
+def fixed_k_reference(history):
+    folder = history / PR_62_RESULTS
+    prefix = f"{PINNED_RESULTS}/{PR_62_RESULTS}"
+    manifest = index(checked(folder / "SHA256SUMS", PR_62_INDEX, (PR_62, f"{prefix}/SHA256SUMS")))
+    config = json.loads(checked(folder / "sources.json", manifest["sources.json"],
+                                (PR_62, f"{prefix}/sources.json")))
+    csv_bytes = checked(folder / "comparison.csv", manifest["comparison.csv"],
+                        (PR_62, f"{prefix}/comparison.csv"))
+    results = {(r["pair"], r["method"]): r for r in csv.DictReader(csv_bytes.decode().splitlines())
+               if r["method"] in FIXED_REFERENCES}
+    return config, results
+
+
+def write_fixed_k_report(path, table, references, continuation_commit):
+    def cell(row):
+        return (f"{float(row['accuracy']):.2%}（{int(row['correct']):,}） / "
+                f"{int(row['total_tokens']):,} / {int(row['prm_calls']):,}")
+
+    indexed = {**references, **{(r["pair"], r["method"]): r for r in table}}
+    lines = [
+        "# MMLU-Pro 全量固定 K 回放", "",
+        "四个模型组合各使用同一份 12,032 题，按原顺序取每题前 K 条。"
+        "K=3–9 每档回放多数票和 PRM 最低步分，共 56 组。",
+        "多数票忽略无效答案，平票取最早出现的有效答案。PRM 优先选择有有效答案的轨迹，按最低步分选优，同分取最早轨迹。",
+        "PRM 组对每题计入前 K 条候选原有的评分成本。总 token 合计生成输入、生成输出和 PRM 输入。",
+        "每格依次为正确率（答对题数）、总 token 和 PRM 调用数。"
+        "固定 K=10 和五条一致早停沿用 [PR #62](https://github.com/zhaqian21/adaptive-ttc-lab/pull/62)，本次重算核对。", "",
+    ]
+    for rule, label in FIXED_RULES.items():
+        lines += [f"## {label}", "",
+                  "| 候选预算 | " + " | ".join(PAIRS.values()) + " |",
+                  "|---|" + "---:|" * len(PAIRS)]
+        for k in range(FIXED_SIZES.start, FIXED_SIZES.stop + 1):
+            values = " | ".join(cell(indexed[pair, f"fixed{k}-{rule}"]) for pair in PAIRS)
+            lines.append(f"| 固定 K={k} | {values} |")
+        if rule == "min":
+            values = " | ".join(cell(indexed[pair, "stop5-min"]) for pair in PAIRS)
+            lines.append(f"| 五条一致早停 | {values} |")
+        lines.append("")
+    lines += [
+        "## 复现", "",
+        "[汇总 CSV](comparison.csv) · [输入和规则](sources.json) · [结果校验和](SHA256SUMS)", "",
+        " · ".join(f"[{label} 逐题结果]({pair}.jsonl.gz)" for pair, label in PAIRS.items()), "",
+        "在仓库根目录运行下列命令，Python 环境需安装 PyArrow。"
+        "脚本按固定提交下载缺失的候选档案并校验，逐题检查历史题选项映射、候选顺序和参考结果。",
+        "逐题归档包含新增的 K=3–9 结果。token 和 PRM 调用依据已保存候选计算。", "",
+        "~~~sh",
+        'r="replay-inputs"',
+        f'curl -fL "https://huggingface.co/datasets/TIGER-Lab/MMLU-Pro/resolve/{DATASET_REVISION}/data/test-00000-of-00001.parquet" -o mmlu-pro-test.parquet',
+        "python -B experiments/general-ttc/mmlu-full-e2/replay_full_e2_ablation.py \\",
+        '  --fixed-k-sweep --baseline "$r/mmlu-pro-full-e2-stop5-min" --continuation "$r/mmlu-pro-full-e2-no-stop" \\',
+        '  --history "$r" --parquet mmlu-pro-test.parquet \\',
+        '  --frozen experiments/general-ttc/results/mmlu-pro-1400/mmlu-pro-1400.json.gz \\',
+        f"  --continuation-commit {continuation_commit} --output replay-output",
+        "~~~", "",
+    ]
+    path.write_bytes("\n".join(lines).encode())
 
 
 def run(args):
@@ -300,15 +373,26 @@ def run(args):
         raise ValueError("Unexpected official dataset or frozen subset")
     frozen = {r["id"]: r for r in json.loads(frozen_bytes)["questions"]}
     assert len(frozen) == 1400
-    base_checksums = index(checked(args.baseline / "SHA256SUMS", BASELINE_INDEX))
-    continuation_manifest = (args.continuation / "SHA256SUMS").read_bytes() if not args.check else b""
+    base_source = (BASELINE, f"{BASELINE_PREFIX}/SHA256SUMS") if args.fixed_k_sweep else None
+    base_checksums = index(checked(args.baseline / "SHA256SUMS", BASELINE_INDEX, base_source))
+    if args.fixed_k_sweep:
+        config, references = fixed_k_reference(args.history)
+        if args.continuation_commit != config["continuation_commit"]:
+            raise ValueError("Fixed K sweep requires the continuation commit used by PR #62")
+        continuation_manifest = checked(args.continuation / "SHA256SUMS", config["continuation_manifest_sha256"],
+                                        (args.continuation_commit, f"{CONTINUATION_PREFIX}/SHA256SUMS"))
+    else:
+        continuation_manifest = (args.continuation / "SHA256SUMS").read_bytes() if not args.check else b""
     continuation_index = index(continuation_manifest) if continuation_manifest else {}
     if not args.check:
         args.output.mkdir(parents=True, exist_ok=True)
     report = []
+    methods = FIXED_METHODS if args.fixed_k_sweep else METHODS
+    sizes = FIXED_SIZES if args.fixed_k_sweep else ()
     for pair in PAIRS:
         name = f"runs/{pair}/predictions.jsonl.gz"
-        original = rows(checked(args.baseline / name, base_checksums[name]))
+        source = (BASELINE, f"{BASELINE_PREFIX}/{name}") if args.fixed_k_sweep else None
+        original = rows(checked(args.baseline / name, base_checksums[name], source))
         original_1400 = historical_rows(args.history, pair, compact)
         expected_ids = sorted(official)
         if [r["question_id"] for r in original] != expected_ids:
@@ -319,7 +403,8 @@ def run(args):
             actual = {r["question_id"]: r for r in (json.loads(p.read_bytes()) for p in sample)}
         else:
             path = f"{pair}.jsonl.gz"
-            data = rows(checked(args.continuation / path, continuation_index[path]))
+            source = (args.continuation_commit, f"{CONTINUATION_PREFIX}/{path}") if args.fixed_k_sweep else None
+            data = rows(checked(args.continuation / path, continuation_index[path], source))
             if [r["question_id"] for r in data] != expected_ids:
                 raise ValueError(f"Continuation question coverage differs: {pair}")
             actual = {r["question_id"]: r for r in data}
@@ -338,7 +423,7 @@ def run(args):
                 continued = {**base, "baseline_early_stopped": False, "baseline_prediction": base["prediction"],
                              "baseline_correct": base["correct"]}
             candidates = merge_candidates(base, continued, past)
-            outcomes = evaluate(base["gold"], candidates)
+            outcomes = evaluate(base["gold"], candidates, fixed_sizes=sizes)
             verify_outcomes(base, continued, outcomes)
             results.append({"question_id": qid, "task_id": task_id, "category": base["category"], "gold": base["gold"],
                             "origin": base["origin"], "prior_early_stopped": base["early_stopped"], "outcomes": outcomes})
@@ -348,16 +433,26 @@ def run(args):
               f"{sum(r['prior_early_stopped'] for r in results):,} completed continuations", flush=True)
         if not args.check:
             assert len(results) == N
-            report.extend(totals(pair, results))
+            if args.fixed_k_sweep:
+                for row in totals(pair, results, FIXED_REFERENCES):
+                    reference = references[pair, row["method"]]
+                    if any(row[key] != int(reference[key]) for key in ("questions", "correct", *COST)):
+                        raise ValueError(f"{pair} {row['method']} totals differ from PR #62")
+                for row in results:
+                    row["outcomes"] = {method: row["outcomes"][method] for method in methods}
+            report.extend(totals(pair, results, methods))
             write_rows(args.output / f"{pair}.jsonl.gz", results)
     if args.check:
         return
-    assert len(report) == 28
+    assert len(report) == len(PAIRS) * len(methods)
     with (args.output / "comparison.csv").open("w", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=report[0].keys(), lineterminator="\n")
         writer.writeheader()
         writer.writerows(report)
-    write_report(args.output / "README.md", report)
+    if args.fixed_k_sweep:
+        write_fixed_k_report(args.output / "README.md", report, references, args.continuation_commit)
+    else:
+        write_report(args.output / "README.md", report)
     identifiers = {
         "dataset": "MMLU-Pro test", "questions": N, "parquet_sha256": PARQUET_SHA, "frozen_1400_sha256": FROZEN_SHA,
         "baseline_commit": BASELINE, "baseline_manifest_sha256": BASELINE_INDEX, "historical_archives": HISTORY,
@@ -368,11 +463,17 @@ def run(args):
                      "gap": "maximum minimum-step trajectory score per distinct valid answer, top minus runner-up",
                      "reuse_first_five_scores": True},
     }
-    (args.output / "sources.json").write_text(json.dumps(identifiers, indent=2) + "\n", encoding="utf-8")
+    if args.fixed_k_sweep:
+        identifiers["fixed_k_sweep"] = {
+            "candidate_counts": list(FIXED_SIZES), "rules": list(FIXED_RULES),
+            "reference_commit": PR_62, "reference_manifest_sha256": PR_62_INDEX,
+        }
+        del identifiers["adaptive"]
+        del identifiers["stop5_window"]
+    (args.output / "sources.json").write_bytes((json.dumps(identifiers, indent=2) + "\n").encode())
     names = ["README.md", "comparison.csv", "sources.json", *(f"{pair}.jsonl.gz" for pair in PAIRS)]
-    (args.output / "SHA256SUMS").write_text(
-        "".join(f"{sha256((args.output / name).read_bytes()).hexdigest()}  {name}\n" for name in sorted(names)),
-        encoding="utf-8")
+    (args.output / "SHA256SUMS").write_bytes(
+        "".join(f"{sha256((args.output / name).read_bytes()).hexdigest()}  {name}\n" for name in sorted(names)).encode())
     print(f"Wrote {len(report)} conditions and {N*len(PAIRS):,} paired records.", flush=True)
 
 
@@ -382,8 +483,11 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--baseline-code", type=Path, default=Path(__file__).resolve().parent)
     parser.add_argument("--continuation-commit")
+    parser.add_argument("--fixed-k-sweep", action="store_true")
     parser.add_argument("--check", action="store_true")
     options = parser.parse_args()
+    if options.fixed_k_sweep and options.check:
+        parser.error("--fixed-k-sweep requires a complete pool")
     if not options.check and not options.continuation_commit:
         parser.error("--continuation-commit is required for publication")
     run(options)
