@@ -1,0 +1,76 @@
+{
+  "replay_commit": "d435bfa9c64c9c968802e004fc96a2070147ca85",
+  "replay_manifest_sha256": "12f34f77a79f71c948aca1b2b01b46bf36aa30c75cb86fb7ccc401c891d46763",
+  "original_commit": "573e3dfe0687162fb190138f9134eecb00a48494",
+  "original_manifest_sha256": "c2601ffdc743c78e9c5c0631cecc1d8dcf66e37486cd070833c84fd5cca838a3",
+  "splits_by_origin": {
+    "reused-online": [
+      "calibration",
+      1400
+    ],
+    "new": [
+      "held-out",
+      10632
+    ]
+  },
+  "max_loss_percentage_points": 0.5,
+  "calibration_choice": "maximum saved tokens subject to the net correct-count loss cap",
+  "old_gates": {
+    "qwen-dprm": 12.10459681669427,
+    "llama-dprm": 8.080957285137403,
+    "qwen-versa": 12.085349291903672,
+    "llama-versa": 8.256727102965682
+  },
+  "selected_on_calibration": {
+    "qwen-dprm": {
+      "threshold": 11.929753114895973,
+      "saved_tokens": 461921,
+      "correct_delta": -7,
+      "early_stops": 194
+    },
+    "llama-dprm": {
+      "threshold": 6.897151127549864,
+      "saved_tokens": 723742,
+      "correct_delta": -7,
+      "early_stops": 255
+    },
+    "qwen-versa": {
+      "threshold": 11.54012006010328,
+      "saved_tokens": 522874,
+      "correct_delta": -7,
+      "early_stops": 225
+    },
+    "llama-versa": {
+      "threshold": 6.464153741520864,
+      "saved_tokens": 1090906,
+      "correct_delta": -7,
+      "early_stops": 401
+    }
+  },
+  "selected_on_both_splits_exploratory": {
+    "qwen-dprm": {
+      "threshold": 12.491867615963605,
+      "saved_tokens": 3911420,
+      "correct_delta": -58,
+      "early_stops": 1732
+    },
+    "llama-dprm": {
+      "threshold": 7.572410504479109,
+      "saved_tokens": 3351408,
+      "correct_delta": -57,
+      "early_stops": 1224
+    },
+    "qwen-versa": {
+      "threshold": 12.24886518858728,
+      "saved_tokens": 4063686,
+      "correct_delta": -54,
+      "early_stops": 1868
+    },
+    "llama-versa": {
+      "threshold": 7.265892188843681,
+      "saved_tokens": 4276775,
+      "correct_delta": -58,
+      "early_stops": 1631
+    }
+  }
+}
