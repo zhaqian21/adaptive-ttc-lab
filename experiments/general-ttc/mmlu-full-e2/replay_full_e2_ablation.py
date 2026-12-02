@@ -14,9 +14,6 @@ import sys
 from unicodedata import normalize
 from urllib.request import ProxyHandler, build_opener
 
-import pyarrow.parquet as pq
-
-
 OWNER = "zhaqian21/adaptive-ttc-lab"
 BASELINE = "573e3dfe0687162fb190138f9134eecb00a48494"
 BASELINE_INDEX = "c2601ffdc743c78e9c5c0631cecc1d8dcf66e37486cd070833c84fd5cca838a3"
@@ -360,6 +357,8 @@ def write_fixed_k_report(path, table, references, continuation_commit):
 
 
 def run(args):
+    import pyarrow.parquet as pq
+
     sys.path.insert(0, str(args.baseline_code))
     from archive_full_e2 import compact
 

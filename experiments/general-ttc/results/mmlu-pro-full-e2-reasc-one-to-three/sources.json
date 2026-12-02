@@ -1,0 +1,36 @@
+{
+  "dataset": "MMLU-Pro test",
+  "questions": 12032,
+  "input_archives": {
+    "mmlu-pro-full-e2-reasc": [
+      "2b83135d11a8f851c7111d562672e4851fb0e649",
+      "1d76dfea76fb0a312955191087a1e3a6d98931e2420973bd16c78b141c66815c"
+    ],
+    "mmlu-pro-full-e2-fixed-k-sweep": [
+      "727334bed5056f70f7ea605bdb0703b6b030fb13",
+      "78af9041b990c62f26079914f77f8082aacc3c4afff0c1134e7037c634825a47"
+    ]
+  },
+  "candidate_pool": {
+    "commit": "1520753d5e2a5aecab5c53d16e0d5a284025753e",
+    "pr": 62,
+    "manifest_sha256": "84f248f4e1f166f03db31079240fcf49e93103e594ac14a263989fcd8c90fc49"
+  },
+  "continuation": {
+    "commit": "22c3c00c3f66c3e75ec325bfb50cc0d75bdd47cf",
+    "pr": 61,
+    "manifest_sha256": "2298d78ee6026357106127911a345e8cd1ff95a089938b428a072ed5995b7199"
+  },
+  "gates": {
+    "qwen-dprm": 12.10459681669427,
+    "llama-dprm": 8.080957285137403,
+    "qwen-versa": 12.085349291903672,
+    "llama-versa": 8.256727102965682
+  },
+  "calibration_labels": false,
+  "calibration_questions": 12032,
+  "gate_rule": "first answer is valid and archived first-candidate confidence >= gate",
+  "fallback": "fixed3-min",
+  "new_generation_calls": 0,
+  "new_prm_calls": 0
+}
