@@ -16,16 +16,17 @@ def command(args, cwd=None):
     return subprocess.check_output(args, cwd=cwd, text=True).strip()
 
 
-def run(job):
+def run(job, *, result_path=RESULTS, target_branch="codex/agieval-reasc-transfer",
+        commit_message="Add audited AGIEval paired results and replay pools"):
     publication = json.loads((job / "publication.json").read_bytes())
     repo, branch, pr, code = (publication[k] for k in ("repo", "branch", "pr", "code_commit"))
-    if repo != "zhaqian21/adaptive-ttc-lab" or branch != "codex/agieval-reasc-transfer":
+    if repo != "zhaqian21/adaptive-ttc-lab" or branch != target_branch:
         raise ValueError("Unexpected destination repository or branch")
     source = job / "results"
     remote = json.loads(command(["gh", "pr", "view", str(pr), "--repo", repo,
                                  "--json", "state,headRefOid,headRefName,url"]))
     if remote["state"] != "OPEN" or remote["headRefName"] != branch:
-        raise ValueError("AGIEval publication PR is unavailable")
+        raise ValueError("Benchmark publication PR is unavailable")
     listed = {}
     for line in (source / "SHA256SUMS").read_text().splitlines():
         digest, name = line.split()
@@ -48,18 +49,18 @@ def run(job):
                  "--branch", branch, f"https://github.com/{repo}.git", str(worktree)])
     head = command([*git, "rev-parse", "HEAD"], worktree)
     if remote["headRefOid"] not in (code, head):
-        raise ValueError("PR was updated outside the AGIEval publication job")
-    destination = worktree / RESULTS
+        raise ValueError("PR was updated outside the benchmark publication job")
+    destination = worktree / result_path
     destination.mkdir(parents=True, exist_ok=True)
     for name in sorted(expected | {"SHA256SUMS"}):
         shutil.copyfile(source / name, destination / name)
-    command([*git, "add", "--sparse", "--", RESULTS], worktree)
+    command([*git, "add", "--sparse", "--", result_path], worktree)
     changed = command([*git, "diff", "--cached", "--name-only"], worktree).splitlines()
     if changed:
-        if head != code or set(changed) != {f"{RESULTS}/{name}" for name in expected | {"SHA256SUMS"}}:
+        if head != code or set(changed) != {f"{result_path}/{name}" for name in expected | {"SHA256SUMS"}}:
             raise ValueError("Unexpected publication working tree changes")
         command([*git, "-c", "user.name=Codex", "-c", "user.email=codex@openai.com",
-                 "commit", "-m", "Add audited AGIEval paired results and replay pools"], worktree)
+                 "commit", "-m", commit_message], worktree)
         head = command([*git, "rev-parse", "HEAD"], worktree)
     if remote["headRefOid"] != head:
         command([*git, "push", "origin", f"HEAD:refs/heads/{branch}"], worktree)
@@ -67,12 +68,12 @@ def run(job):
     if remote["headRefOid"] != head:
         raise ValueError("GitHub PR head differs after publication")
     remote_manifest = subprocess.check_output(["gh", "api", "-H", "Accept: application/vnd.github.raw+json",
-                                               f"repos/{repo}/contents/{RESULTS}/SHA256SUMS?ref={head}"])
+                                               f"repos/{repo}/contents/{result_path}/SHA256SUMS?ref={head}"])
     if remote_manifest != (source / "SHA256SUMS").read_bytes():
         raise ValueError("GitHub artifact manifest differs")
     files = json.loads(command(["gh", "api", f"repos/{repo}/pulls/{pr}/files?per_page=100"]))
-    published = {row["filename"]: row["sha"] for row in files if row["filename"].startswith(RESULTS + "/")}
-    if published != {f"{RESULTS}/{name}": command([*git, "rev-parse", f"HEAD:{RESULTS}/{name}"], worktree)
+    published = {row["filename"]: row["sha"] for row in files if row["filename"].startswith(result_path + "/")}
+    if published != {f"{result_path}/{name}": command([*git, "rev-parse", f"HEAD:{result_path}/{name}"], worktree)
                      for name in expected | {"SHA256SUMS"}}:
         raise ValueError("GitHub result objects differ")
     output = job / "published.json"

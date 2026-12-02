@@ -109,11 +109,11 @@ def replay(q, candidates, pair, frozen, historical):
     return {"id": q["id"], "category": q["category"], "gold": gold, "outcomes": rules}
 
 
-def match_cost(cases):
+def match_cost(cases, *, target_method=MAIN, matched_method=MATCHED, seed="agieval-budget-v1"):
     def cost(row, method):
         return sum(row["outcomes"][method][field] for field in TOKENS)
 
-    target = sum(cost(row, MAIN) for row in cases)
+    target = sum(cost(row, target_method) for row in cases)
     totals = {k: sum(cost(row, f"fixed{k}-min") for row in cases) for k in range(1, 11)}
     under = [k for k, tokens in totals.items() if tokens <= target]
     if not under:
@@ -121,19 +121,21 @@ def match_cost(cases):
     low = max(under)
     high = min(low + 1, 10)
     remaining = target - totals[low]
-    for row in sorted(cases, key=lambda r: sha256(f"agieval-budget-v1:{r['id']}".encode()).digest()):
+    for row in sorted(cases, key=lambda r: sha256(f"{seed}:{r['id']}".encode()).digest()):
         extra = cost(row, f"fixed{high}-min") - cost(row, f"fixed{low}-min")
         chosen = high if extra <= remaining else low
         if chosen == high:
             remaining -= extra
-        row["outcomes"][MATCHED] = row["outcomes"][f"fixed{chosen}-min"]
+        row["outcomes"][matched_method] = row["outcomes"][f"fixed{chosen}-min"]
     return {"low": low, "high": high, "target_tokens": target, "unspent_tokens": remaining}
 
 
-def summaries(pair, cases):
+def summaries(pair, cases, *, extra_groups=()):
     groups = {"all": cases}
     for row in cases:
         groups.setdefault(row["category"], []).append(row)
+        for key in extra_groups:
+            groups.setdefault(row[key], []).append(row)
     for task, subset in groups.items():
         for method in cases[0]["outcomes"]:
             values = Counter()
@@ -156,7 +158,8 @@ def sha_file(path):
     return digest.hexdigest()
 
 
-def run(job, compact=None, output=None):
+def run(job, compact=None, output=None, *, replay_question=replay, cost_match=match_cost,
+        summarizer=summaries, report_writer=None):
     config, questions = load_job(job)
     frozen, historical = (read(job / name) for name in ("reasc-frozen.json", "reasc-frozen-64.json"))
     report, matched = [], {}
@@ -186,9 +189,9 @@ def run(job, compact=None, output=None):
             for idx, question in enumerate(questions):
                 trace = collected[idx * 10:(idx + 1) * 10]
                 candidates = [{**r, **r["scores"][prm]} for r in trace]
-                cases.append(replay(question, candidates, pair, frozen, historical))
-            matched[pair] = match_cost(cases)
-            report.extend(summaries(pair, cases))
+                cases.append(replay_question(question, candidates, pair, frozen, historical))
+            matched[pair] = cost_match(cases)
+            report.extend(summarizer(pair, cases))
             write_rows(output / f"{pair}-predictions.jsonl.gz", cases)
             print(pair, len(cases), len(cases[0]["outcomes"]), flush=True)
     with (output / "comparison.csv").open("w", encoding="utf-8", newline="") as stream:
@@ -208,8 +211,24 @@ def run(job, compact=None, output=None):
     if sources["run"] != config:
         raise ValueError("Compact replay generation configuration differs")
     write(output / "sources.json", {**sources, "matched": matched})
+    if report_writer is None:
+        write_agieval_report(output / "README.md", report, len(questions))
+    else:
+        report_writer(output / "README.md", report, len(questions))
+    if compact is not None:
+        shutil.copyfile(compact / "raw-archive.sha256", output / "raw-archive.sha256")
+    else:
+        raw_paths = sorted((job / "generation").glob("*/*/*.jsonl.gz"))
+        raw_paths += sorted((job / "scores").glob("*/*/*.jsonl.gz"))
+        (output / "raw-archive.sha256").write_bytes("".join(
+            f"{sha_file(path)}  {path.relative_to(job).as_posix()}\n" for path in raw_paths).encode())
+    names = [f for f in sorted(output.iterdir()) if f.is_file() and f.name != "SHA256SUMS"]
+    (output / "SHA256SUMS").write_bytes("".join(f"{sha_file(f)}  {f.name}\n" for f in names).encode())
+
+
+def write_agieval_report(path, report, num_questions):
     lines = ["# AGIEval v1.1 frozen-rule results", "",
-             f"{len(questions):,} source-deduplicated English non-mathematics questions. ",
+             f"{num_questions:,} source-deduplicated English non-mathematics questions. ",
              "Two independently generated ten-candidate pools, each scored by both PRMs. The weighted 5→10 gate is frozen from PR #68.",
              "The fixed-K mixture matches the weighted 5→10 token budget using costs and a deterministic question order.",
              "Token usage includes generation input, generation output and PRM input. These are replay statistics.", "",
@@ -223,16 +242,7 @@ def run(job, compact=None, output=None):
     lines += ["", "Cells show accuracy, token count, and PRM calls.", "",
               "[Full task table](comparison.csv) · [Source revisions](sources.json) · [Dataset manifest](dataset.json)", "",
               "Compact pools and per-question predictions are included here. Raw trajectories and raw token logprobs are separately indexed by the server archive manifest.", ""]
-    (output / "README.md").write_bytes("\n".join(lines).encode())
-    if compact is not None:
-        shutil.copyfile(compact / "raw-archive.sha256", output / "raw-archive.sha256")
-    else:
-        raw_paths = sorted((job / "generation").glob("*/*/*.jsonl.gz"))
-        raw_paths += sorted((job / "scores").glob("*/*/*.jsonl.gz"))
-        (output / "raw-archive.sha256").write_bytes("".join(
-            f"{sha_file(path)}  {path.relative_to(job).as_posix()}\n" for path in raw_paths).encode())
-    names = [f for f in sorted(output.iterdir()) if f.is_file() and f.name != "SHA256SUMS"]
-    (output / "SHA256SUMS").write_bytes("".join(f"{sha_file(f)}  {f.name}\n" for f in names).encode())
+    path.write_bytes("\n".join(lines).encode())
 
 
 if __name__ == "__main__":
