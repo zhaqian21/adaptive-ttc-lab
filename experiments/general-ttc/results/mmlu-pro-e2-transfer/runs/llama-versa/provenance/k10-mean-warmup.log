@@ -1,0 +1,8 @@
+E2 8793_mmlu_math G True 23.3s
+E2 8143_mmlu_math G True 26.5s
+E2 8216_mmlu_math F False 46.9s
+E2 7733_mmlu_math F True 71.2s
+E2 8492_mmlu_math F True 85.7s
+E2 8179_mmlu_math I True 106.1s
+E2 8080_mmlu_math B False 111.3s
+E2 8533_mmlu_math None False 182.8s

@@ -1,0 +1,65 @@
+2026-11-28T23:10:56+08:00 Preparing llama-dprm k10-mean
+2026-11-28T23:10:56+08:00 Stopping project service 23521 on port 18420
+2026-11-28T23:11:32+08:00 Warmup llama-dprm k10-mean
+2026-11-28T23:14:37+08:00 Running llama-dprm k10-mean c96
+2026-11-29T00:08:40+08:00 llama-dprm k10-mean: 870/1400, 3243.3s
+2026-11-29T00:08:40+08:00 Preparing llama-dprm k10-min
+2026-11-29T00:08:40+08:00 Stopping project service 25306 on port 18420
+2026-11-29T00:09:16+08:00 Warmup llama-dprm k10-min
+2026-11-29T00:12:21+08:00 Running llama-dprm k10-min c96
+2026-11-29T01:06:16+08:00 llama-dprm k10-min: 896/1400, 3235.3s
+2026-11-29T01:06:16+08:00 Preparing llama-dprm stop5-mean
+2026-11-29T01:06:16+08:00 Stopping project service 27078 on port 18420
+2026-11-29T01:06:49+08:00 Warmup llama-dprm stop5-mean
+2026-11-29T01:09:54+08:00 Running llama-dprm stop5-mean c96
+2026-11-29T01:56:38+08:00 llama-dprm stop5-mean: 875/1400, 2803.7s
+2026-11-29T01:56:38+08:00 Preparing llama-dprm stop5-min
+2026-11-29T01:56:38+08:00 Stopping project service 28708 on port 18420
+2026-11-29T01:57:14+08:00 Warmup llama-dprm stop5-min
+2026-11-29T02:00:18+08:00 Running llama-dprm stop5-min c96
+2026-11-29T02:46:39+08:00 llama-dprm stop5-min: 891/1400, 2780.2s
+2026-11-29T02:46:39+08:00 Verifying llama-dprm
+2026-11-29T02:46:47+08:00 Preparing qwen-versa k10-mean
+2026-11-29T02:46:47+08:00 Stopping project service 30149 on port 18420
+2026-11-29T02:46:50+08:00 Stopping project service 12066 on port 18423
+2026-11-29T02:47:05+08:00 versa scorer passed /score smoke
+2026-11-29T02:47:35+08:00 Warmup qwen-versa k10-mean
+2026-11-29T02:50:07+08:00 Running qwen-versa k10-mean c96
+2026-11-29T03:23:40+08:00 qwen-versa k10-mean: 862/1400, 2012.6s
+2026-11-29T03:23:40+08:00 Preparing qwen-versa k10-min
+2026-11-29T03:23:40+08:00 Stopping project service 31591 on port 18420
+2026-11-29T03:24:10+08:00 Warmup qwen-versa k10-min
+2026-11-29T03:26:46+08:00 Running qwen-versa k10-min c96
+2026-11-29T04:00:20+08:00 qwen-versa k10-min: 869/1400, 2013.7s
+2026-11-29T04:00:20+08:00 Preparing qwen-versa stop5-mean
+2026-11-29T04:00:20+08:00 Stopping project service 32698 on port 18420
+2026-11-29T04:00:53+08:00 Warmup qwen-versa stop5-mean
+2026-11-29T04:03:26+08:00 Running qwen-versa stop5-mean c96
+2026-11-29T04:27:22+08:00 qwen-versa stop5-mean: 870/1400, 1435.7s
+2026-11-29T04:27:22+08:00 Preparing qwen-versa stop5-min
+2026-11-29T04:27:22+08:00 Stopping project service 33802 on port 18420
+2026-11-29T04:27:55+08:00 Warmup qwen-versa stop5-min
+2026-11-29T04:30:29+08:00 Running qwen-versa stop5-min c96
+2026-11-29T04:54:08+08:00 qwen-versa stop5-min: 872/1400, 1418.2s
+2026-11-29T04:54:08+08:00 Verifying qwen-versa
+2026-11-29T04:54:12+08:00 Preparing llama-versa k10-mean
+2026-11-29T04:54:12+08:00 Stopping project service 34676 on port 18420
+2026-11-29T04:54:45+08:00 Warmup llama-versa k10-mean
+2026-11-29T04:57:48+08:00 Running llama-versa k10-mean c96
+2026-11-29T05:48:29+08:00 llama-versa k10-mean: 865/1400, 3040.8s
+2026-11-29T05:48:29+08:00 Preparing llama-versa k10-min
+2026-11-29T05:48:29+08:00 Stopping project service 35541 on port 18420
+2026-11-29T05:49:02+08:00 Warmup llama-versa k10-min
+2026-11-29T05:52:06+08:00 Running llama-versa k10-min c96
+2026-11-29T06:42:36+08:00 llama-versa k10-min: 836/1400, 3029.6s
+2026-11-29T06:42:36+08:00 Preparing llama-versa stop5-mean
+2026-11-29T06:42:36+08:00 Stopping project service 37065 on port 18420
+2026-11-29T06:43:09+08:00 Warmup llama-versa stop5-mean
+2026-11-29T06:46:12+08:00 Running llama-versa stop5-mean c96
+2026-11-29T07:29:50+08:00 llama-versa stop5-mean: 853/1400, 2617.3s
+2026-11-29T07:29:50+08:00 Preparing llama-versa stop5-min
+2026-11-29T07:29:50+08:00 Stopping project service 38587 on port 18420
+2026-11-29T07:30:23+08:00 Warmup llama-versa stop5-min
+2026-11-29T07:33:26+08:00 Running llama-versa stop5-min c96
+2026-11-29T08:17:05+08:00 llama-versa stop5-min: 861/1400, 2619.1s
+2026-11-29T08:17:05+08:00 Verifying llama-versa
