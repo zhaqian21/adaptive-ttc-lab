@@ -1,0 +1,162 @@
+{
+  "new_manifest_sha256": "b45d8a90ffff1f0842dc69a4a1a2755b97f12adeca899f51ce96883b5e39043d",
+  "historical_framework_commit": "275f76459db89fab7ceca84b46d8f0373d224513",
+  "settings": {
+    "method": "E2",
+    "outer_k": 10,
+    "seed": 0,
+    "max_tokens": 1024,
+    "search_steps": 2,
+    "workers": 96,
+    "prm_aggregation": "min",
+    "agreement_stop": 5
+  },
+  "run_metadata": {
+    "qwen-dprm": {
+      "new_inference_wall_seconds": 12563.757401958108,
+      "new_checkpoint_rows_sha256": "9e23cc30386ef4ebc2251d36add15272ee9806457097ac2f7e42ff5b3d19acbe",
+      "legacy_correct": 904,
+      "legacy_rescored_correct": 906
+    },
+    "llama-dprm": {
+      "new_inference_wall_seconds": 21984.760712448508,
+      "new_checkpoint_rows_sha256": "5d24ba4ee93b403b2aa11b772a70380c6113e990664e85c03c7e43704795bd82",
+      "legacy_correct": 891,
+      "legacy_rescored_correct": 891
+    },
+    "qwen-versa": {
+      "new_inference_wall_seconds": 11640.178004588932,
+      "new_checkpoint_rows_sha256": "e7563ce6008054f248b29d7b191ad42bc7c90de804db67c43cb977f0b1d87138",
+      "legacy_correct": 872,
+      "legacy_rescored_correct": 873
+    },
+    "llama-versa": {
+      "new_inference_wall_seconds": 20729.330319799483,
+      "new_checkpoint_rows_sha256": "f6891d1264aa6389307748e6995251b68d8fac86e547550a23fa92f20108b308",
+      "legacy_correct": 861,
+      "legacy_rescored_correct": 862
+    }
+  },
+  "overall": [
+    {
+      "pair": "qwen-dprm",
+      "cohort": "new-10632",
+      "category": "all",
+      "questions": 10632,
+      "correct": 7168,
+      "early_stopped": 4455,
+      "generator_calls": 84045,
+      "prm_calls": 61770,
+      "input_tokens": 20812060,
+      "output_tokens": 23658076,
+      "prm_input_tokens": 34113091,
+      "accuracy": 0.674191121143717,
+      "total_tokens": 78583227
+    },
+    {
+      "pair": "qwen-dprm",
+      "cohort": "combined-12032",
+      "category": "all",
+      "questions": 12032,
+      "correct": 8074,
+      "early_stopped": 5102,
+      "generator_calls": 94810,
+      "prm_calls": 69300,
+      "input_tokens": 23525960,
+      "output_tokens": 26447802,
+      "prm_input_tokens": 38164462,
+      "accuracy": 0.6710438829787234,
+      "total_tokens": 88138224
+    },
+    {
+      "pair": "llama-dprm",
+      "cohort": "new-10632",
+      "category": "all",
+      "questions": 10632,
+      "correct": 7142,
+      "early_stopped": 2809,
+      "generator_calls": 92275,
+      "prm_calls": 78230,
+      "input_tokens": 23736870,
+      "output_tokens": 39616780,
+      "prm_input_tokens": 56206604,
+      "accuracy": 0.6717456734386757,
+      "total_tokens": 119560254
+    },
+    {
+      "pair": "llama-dprm",
+      "cohort": "combined-12032",
+      "category": "all",
+      "questions": 12032,
+      "correct": 8033,
+      "early_stopped": 3212,
+      "generator_calls": 104260,
+      "prm_calls": 88200,
+      "input_tokens": 26875390,
+      "output_tokens": 44486157,
+      "prm_input_tokens": 63162504,
+      "accuracy": 0.6676363031914894,
+      "total_tokens": 134524051
+    },
+    {
+      "pair": "qwen-versa",
+      "cohort": "new-10632",
+      "category": "all",
+      "questions": 10632,
+      "correct": 6926,
+      "early_stopped": 4490,
+      "generator_calls": 83870,
+      "prm_calls": 61420,
+      "input_tokens": 20765620,
+      "output_tokens": 23634490,
+      "prm_input_tokens": 31932334,
+      "accuracy": 0.6514296463506396,
+      "total_tokens": 76332444
+    },
+    {
+      "pair": "qwen-versa",
+      "cohort": "combined-12032",
+      "category": "all",
+      "questions": 12032,
+      "correct": 7799,
+      "early_stopped": 5143,
+      "generator_calls": 94605,
+      "prm_calls": 68890,
+      "input_tokens": 23478070,
+      "output_tokens": 26430880,
+      "prm_input_tokens": 35744764,
+      "accuracy": 0.648188164893617,
+      "total_tokens": 85653714
+    },
+    {
+      "pair": "llama-versa",
+      "cohort": "new-10632",
+      "category": "all",
+      "questions": 10632,
+      "correct": 6839,
+      "early_stopped": 2848,
+      "generator_calls": 92080,
+      "prm_calls": 77840,
+      "input_tokens": 23674710,
+      "output_tokens": 39533861,
+      "prm_input_tokens": 52743346,
+      "accuracy": 0.6432468021068473,
+      "total_tokens": 115951917
+    },
+    {
+      "pair": "llama-versa",
+      "cohort": "combined-12032",
+      "category": "all",
+      "questions": 12032,
+      "correct": 7701,
+      "early_stopped": 3243,
+      "generator_calls": 104105,
+      "prm_calls": 87890,
+      "input_tokens": 26818070,
+      "output_tokens": 44408517,
+      "prm_input_tokens": 59337344,
+      "accuracy": 0.6400432180851063,
+      "total_tokens": 130563931
+    }
+  ]
+}

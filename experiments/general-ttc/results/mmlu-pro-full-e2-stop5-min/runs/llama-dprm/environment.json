@@ -1,0 +1,63 @@
+{
+  "pair": "llama-dprm",
+  "historical_framework_commit": "275f76459db89fab7ceca84b46d8f0373d224513",
+  "manifest_sha256": "b45d8a90ffff1f0842dc69a4a1a2755b97f12adeca899f51ce96883b5e39043d",
+  "historical_settings": {
+    "method": "E2",
+    "outer_k": 10,
+    "seed": 0,
+    "max_tokens": 1024,
+    "search_steps": 2,
+    "workers": 96,
+    "prm_aggregation": "min",
+    "agreement_stop": 5
+  },
+  "generator": "published-llama31",
+  "scorer": {
+    "status": "ready",
+    "assets": {
+      "reference_revision": "65b3e8e17a91a8a85807cb85035bddfd256db861",
+      "base": {
+        "repo": "Qwen/Qwen3-8B",
+        "revision": "b968826d9c46dd6066d109eabc6255188de91218"
+      },
+      "adapter": {
+        "repo": "dongboklee/dPRM-qwen",
+        "revision": "7fd33134e5b8ffd42da28532e20aca710d718859"
+      }
+    },
+    "dtype": "bfloat16",
+    "max_context": 4096
+  },
+  "generator_flags": [
+    "serve",
+    "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next/Llama-3.1-8B-Instruct/359efdbb8af05b788a4ad4185215c6b8caa9052c",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18420",
+    "--served-model-name",
+    "published-llama31",
+    "--dtype",
+    "bfloat16",
+    "--tensor-parallel-size",
+    "1",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "112",
+    "--max-num-batched-tokens",
+    "8192",
+    "--gpu-memory-utilization",
+    "0.60",
+    "--enable-prefix-caching",
+    "--generation-config",
+    "vllm"
+  ],
+  "version": {
+    "version": "0.33.0"
+  },
+  "warmup_questions": 8,
+  "warmup_workers": 8,
+  "warmup_policy": "k10-mean"
+}

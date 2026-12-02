@@ -1,0 +1,10 @@
+[
+  {
+    "workers": 96,
+    "code_revision": "275f76459db89fab7ceca84b46d8f0373d224513",
+    "already_complete": 0,
+    "started_at_unix": 1795983053.0424094,
+    "seconds": 21984.760712448508,
+    "further_completed": 10632
+  }
+]
