@@ -22,8 +22,8 @@ POLICY = "reasc-1to3-min"
 IDENTITY = ("question_id", "task_id", "category", "gold", "origin")
 
 
-def source(directory, name):
-    commit, digest = SOURCES[name]
+def source(directory, name, references=SOURCES):
+    commit, digest = references[name]
     prefix = f"{PINNED_RESULTS}/{name}"
     manifest = index(checked(directory / "SHA256SUMS", digest, (commit, f"{prefix}/SHA256SUMS")))
 

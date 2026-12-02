@@ -1,0 +1,68 @@
+{
+  "dataset": "MMLU-Pro test",
+  "questions": 12032,
+  "input_archives": {
+    "mmlu-pro-full-e2-reasc": [
+      "2b83135d11a8f851c7111d562672e4851fb0e649",
+      "1d76dfea76fb0a312955191087a1e3a6d98931e2420973bd16c78b141c66815c"
+    ],
+    "mmlu-pro-full-e2-fixed-k-sweep": [
+      "727334bed5056f70f7ea605bdb0703b6b030fb13",
+      "78af9041b990c62f26079914f77f8082aacc3c4afff0c1134e7037c634825a47"
+    ],
+    "mmlu-pro-full-e2-same-pool-ablation": [
+      "1520753d5e2a5aecab5c53d16e0d5a284025753e",
+      "84f248f4e1f166f03db31079240fcf49e93103e594ac14a263989fcd8c90fc49"
+    ],
+    "mmlu-pro-full-e2-reasc-calibrated-gate": [
+      "e9ac2246c3ca78183439b13c4273b51b1be80296",
+      "0f053c009c369bf94401d150c91a72e22e434b77e66779bb0ac3355a92e6d828"
+    ]
+  },
+  "single_response_gates": {
+    "qwen-dprm": 12.491867615963605,
+    "llama-dprm": 7.572410504479109,
+    "qwen-versa": 12.24886518858728,
+    "llama-versa": 7.265892188843681
+  },
+  "single_gate_selection": "PR #67 joint-cohort exploratory",
+  "weighted_checkpoints": [
+    3,
+    5
+  ],
+  "weighted_posterior_threshold": 0.95,
+  "weighted_minimum_support": 2,
+  "confidence_weight_scale": 0.7,
+  "confidence_normalization": {
+    "qwen-dprm": {
+      "mean": 8.920085097499632,
+      "std": 2.9717962502197612
+    },
+    "llama-dprm": {
+      "mean": 5.844127066062079,
+      "std": 1.415221664917535
+    },
+    "qwen-versa": {
+      "mean": 8.907037391299067,
+      "std": 2.9635838949713094
+    },
+    "llama-versa": {
+      "mean": 5.850640329772254,
+      "std": 1.4158014682613131
+    }
+  },
+  "policies": {
+    "reasc-1to3-min": 3,
+    "reasc-1to4-min": 4,
+    "reasc-1to5-min": 5,
+    "reasc-1to6-min": 6,
+    "reasc-1to7-min": 7,
+    "reasc-1to8-min": 8,
+    "reasc-1to9-min": 9,
+    "reasc-1to10-min": 10,
+    "reasc-3to10-min": 10,
+    "reasc-5to10-min": 10
+  },
+  "new_generation_calls": 0,
+  "new_prm_calls": 0
+}
