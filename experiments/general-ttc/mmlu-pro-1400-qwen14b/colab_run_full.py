@@ -166,6 +166,11 @@ def run_stage2_dprm():
         snapshot_download("Qwen/Qwen3-8B", revision="b968826d9c46dd6066d109eabc6255188de91218", local_dir=str(root / "dPRM-qwen" / "base"), max_workers=8)
     if not (root / "dPRM-qwen" / "adapter" / "adapter_config.json").exists():
         snapshot_download("dongboklee/dPRM-qwen", revision="7fd33134e5b8ffd42da28532e20aca710d718859", local_dir=str(root / "dPRM-qwen" / "adapter"), max_workers=8)
+    (root / "downloads").mkdir(parents=True, exist_ok=True)
+    (root / "downloads" / "dprm-ready.json").write_text(json.dumps([
+        {"subdirectory": "dPRM-qwen/base", "repo": "Qwen/Qwen3-8B", "revision": "b968826d9c46dd6066d109eabc6255188de91218"},
+        {"subdirectory": "dPRM-qwen/adapter", "repo": "dongboklee/dPRM-qwen", "revision": "7fd33134e5b8ffd42da28532e20aca710d718859"},
+    ], indent=2) + "\n", encoding="utf-8")
     env = os.environ.copy()
     env["PYTHONPATH"] = str(JOB_DIR / "framework")
     subprocess.run([sys.executable, "-u", "-B", str(JOB_DIR / "code" / "collect.py"), "score", "--job", str(JOB_DIR), "--name", "dprm"], env=env, check=True)
@@ -183,6 +188,8 @@ def run_stage3_versa():
         snapshot_download("UW-Madison-Lee-Lab/Llama-PRM800K", revision="1973a85d64b7a00e50a278b31a6558804bf952eb", local_dir=str(root / "prm_base"), max_workers=8)
     if not (root / "prm_adapter" / "adapter_config.json").exists():
         snapshot_download("UW-Madison-Lee-Lab/VersaPRM", revision="cd537f770b8077e31b10c7dc6cfd27f582e5de51", local_dir=str(root / "prm_adapter"), max_workers=8)
+    fw_assets = json.loads((JOB_DIR / "framework" / "assets.json").read_text(encoding="utf-8"))
+    (root / "assets.json").write_text(json.dumps({k: fw_assets[k] for k in ("prm_base", "prm_adapter")}, indent=2) + "\n", encoding="utf-8")
     env = os.environ.copy()
     env["PYTHONPATH"] = str(JOB_DIR / "framework")
     subprocess.run([sys.executable, "-u", "-B", str(JOB_DIR / "code" / "collect.py"), "score", "--job", str(JOB_DIR), "--name", "versa"], env=env, check=True)
