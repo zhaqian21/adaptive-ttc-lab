@@ -42,6 +42,7 @@ def fetch_framework():
     files = [
         (f"{RAW_MAIN}/experiments/general-ttc/inference.py", JOB_DIR / "framework" / "inference.py"),
         (f"{RAW_MAIN}/experiments/general-ttc/prepare.py", JOB_DIR / "framework" / "prepare.py"),
+        (f"{RAW_MAIN}/experiments/general-ttc/assets.json", JOB_DIR / "framework" / "assets.json"),
         (f"{RAW_MAIN}/experiments/general-ttc/serve_prm.py", JOB_DIR / "framework" / "serve_prm.py"),
         (f"{RAW_PR72}/experiments/general-ttc/mmlu-pro-1400-qwen14b/collect.py", JOB_DIR / "code" / "collect.py"),
         (f"{RAW_PR72}/experiments/general-ttc/mmlu-pro-1400-qwen14b/prm_batch.py", JOB_DIR / "code" / "prm_batch.py"),
