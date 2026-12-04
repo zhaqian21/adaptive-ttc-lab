@@ -32,7 +32,9 @@ def check_gpu():
     name = torch.cuda.get_device_name(0)
     vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
     print(f"[GPU] {name} | {vram_gb:.1f} GB VRAM", flush=True)
-    assert vram_gb >= 38.0, f"Need >= 40 GB VRAM for Qwen2.5-14B BF16, got {vram_gb:.1f} GB"
+    stage1_done = (JOB_DIR / "generation" / "qwen14b" / "complete.json").exists()
+    min_gb = 20.0 if stage1_done else 38.0
+    assert vram_gb >= min_gb, f"Need >= {min_gb:.0f} GB VRAM, got {vram_gb:.1f} GB"
     return vram_gb >= 70.0
 
 
