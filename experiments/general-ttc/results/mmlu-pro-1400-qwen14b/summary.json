@@ -1,0 +1,274 @@
+{
+  "qwen14b-dprm": {
+    "metrics": {
+      "e1": {
+        "accuracy": 61.5714,
+        "correct": 862,
+        "total": 1400,
+        "tokens": 762031,
+        "prm_calls": 0
+      },
+      "fixed10-vote": {
+        "accuracy": 65.7143,
+        "correct": 920,
+        "total": 1400,
+        "tokens": 7604507,
+        "prm_calls": 0
+      },
+      "fixed10-mean": {
+        "accuracy": 69.0,
+        "correct": 966,
+        "total": 1400,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "fixed10-min": {
+        "accuracy": 69.7143,
+        "correct": 976,
+        "total": 1400,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-min": {
+        "accuracy": 69.0,
+        "correct": 966,
+        "total": 1400,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-mean": {
+        "accuracy": 66.3571,
+        "correct": 929,
+        "total": 1400,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "stop5-vote": {
+        "accuracy": 65.7143,
+        "correct": 920,
+        "total": 1400,
+        "tokens": 5645690,
+        "prm_calls": 0
+      },
+      "stop5-mean": {
+        "accuracy": 69.3571,
+        "correct": 971,
+        "total": 1400,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "stop5-min": {
+        "accuracy": 69.7857,
+        "correct": 977,
+        "total": 1400,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-min": {
+        "accuracy": 68.9286,
+        "correct": 965,
+        "total": 1400,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-mean": {
+        "accuracy": 66.3571,
+        "correct": 929,
+        "total": 1400,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "equal-token-fixed-k": {
+        "accuracy": 69.0,
+        "correct": 966,
+        "total": 1400,
+        "tokens": 9227063,
+        "prm_calls": 8672
+      }
+    },
+    "mcnemar": {
+      "stop5-min vs stop5-vote": {
+        "diff_pp": 4.07,
+        "p_value": 3.4738008828470755e-07,
+        "a_only": 91,
+        "b_only": 34
+      },
+      "stop5-min vs stop5-mean": {
+        "diff_pp": 0.43,
+        "p_value": 0.4407990673425942,
+        "a_only": 24,
+        "b_only": 18
+      },
+      "stop5-min vs fixed10-min": {
+        "diff_pp": 0.07,
+        "p_value": 1.0,
+        "a_only": 3,
+        "b_only": 2
+      },
+      "stop5-min vs equal-token-fixed-k": {
+        "diff_pp": 0.79,
+        "p_value": 0.08953107893466954,
+        "a_only": 23,
+        "b_only": 12
+      },
+      "stop5-wvote-min vs stop5-min": {
+        "diff_pp": -0.86,
+        "p_value": 0.14800580076020386,
+        "a_only": 23,
+        "b_only": 35
+      }
+    },
+    "decomp": {
+      "pass10_pct": 79.29,
+      "stop5_rate_pct": 58.86,
+      "stop5_acc_pct": 80.22,
+      "stop5_fp_cnt": 163,
+      "stop5_fp_pct": 11.64,
+      "hard_cnt": 576,
+      "hard_pass10_cnt": 438,
+      "hard_sel_loss_pct": {
+        "stop5-vote": 40.87,
+        "stop5-min": 27.85,
+        "stop5-mean": 29.22,
+        "stop5-wvote-min": 30.59,
+        "stop5-wvote-mean": 38.81
+      }
+    }
+  },
+  "qwen14b-versa": {
+    "metrics": {
+      "e1": {
+        "accuracy": 61.5714,
+        "correct": 862,
+        "total": 1400,
+        "tokens": 762031,
+        "prm_calls": 0
+      },
+      "fixed10-vote": {
+        "accuracy": 65.7143,
+        "correct": 920,
+        "total": 1400,
+        "tokens": 7604507,
+        "prm_calls": 0
+      },
+      "fixed10-mean": {
+        "accuracy": 68.7857,
+        "correct": 963,
+        "total": 1400,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "fixed10-min": {
+        "accuracy": 68.3571,
+        "correct": 957,
+        "total": 1400,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-min": {
+        "accuracy": 68.0,
+        "correct": 952,
+        "total": 1400,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-mean": {
+        "accuracy": 65.9286,
+        "correct": 923,
+        "total": 1400,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "stop5-vote": {
+        "accuracy": 65.7143,
+        "correct": 920,
+        "total": 1400,
+        "tokens": 5645690,
+        "prm_calls": 0
+      },
+      "stop5-mean": {
+        "accuracy": 69.2143,
+        "correct": 969,
+        "total": 1400,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "stop5-min": {
+        "accuracy": 68.6429,
+        "correct": 961,
+        "total": 1400,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-min": {
+        "accuracy": 68.0,
+        "correct": 952,
+        "total": 1400,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-mean": {
+        "accuracy": 65.9286,
+        "correct": 923,
+        "total": 1400,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "equal-token-fixed-k": {
+        "accuracy": 68.0,
+        "correct": 952,
+        "total": 1400,
+        "tokens": 9025773,
+        "prm_calls": 8680
+      }
+    },
+    "mcnemar": {
+      "stop5-min vs stop5-vote": {
+        "diff_pp": 2.93,
+        "p_value": 0.00024421702449696107,
+        "a_only": 81,
+        "b_only": 40
+      },
+      "stop5-min vs stop5-mean": {
+        "diff_pp": -0.57,
+        "p_value": 0.2558750795433294,
+        "a_only": 15,
+        "b_only": 23
+      },
+      "stop5-min vs fixed10-min": {
+        "diff_pp": 0.29,
+        "p_value": 0.38769531250000044,
+        "a_only": 8,
+        "b_only": 4
+      },
+      "stop5-min vs equal-token-fixed-k": {
+        "diff_pp": 0.64,
+        "p_value": 0.1995908669196068,
+        "a_only": 24,
+        "b_only": 15
+      },
+      "stop5-wvote-min vs stop5-min": {
+        "diff_pp": -0.64,
+        "p_value": 0.3284320626971801,
+        "a_only": 29,
+        "b_only": 38
+      }
+    },
+    "decomp": {
+      "pass10_pct": 79.29,
+      "stop5_rate_pct": 58.86,
+      "stop5_acc_pct": 80.22,
+      "stop5_fp_cnt": 163,
+      "stop5_fp_pct": 11.64,
+      "hard_cnt": 576,
+      "hard_pass10_cnt": 438,
+      "hard_sel_loss_pct": {
+        "stop5-vote": 40.87,
+        "stop5-min": 31.51,
+        "stop5-mean": 29.68,
+        "stop5-wvote-min": 33.56,
+        "stop5-wvote-mean": 40.18
+      }
+    }
+  }
+}

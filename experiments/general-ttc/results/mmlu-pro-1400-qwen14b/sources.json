@@ -1,0 +1,87 @@
+{
+  "generator": {
+    "question_sha256": "121be0908fe70344faa33e19efc835f3ed8505c1b3ecb5d02f7fc5b7b2db5108",
+    "model": {
+      "path": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next/Qwen2.5-14B-Instruct",
+      "repo": "Qwen/Qwen2.5-14B-Instruct"
+    },
+    "batch_size": 48,
+    "seed": 0,
+    "k": 10,
+    "generation": {
+      "max_tokens": 1024,
+      "max_model_len": 4096,
+      "max_num_batched_tokens": 8192,
+      "gpu_memory_utilization": 0.92,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_logprobs": 20,
+      "logprobs_mode": "raw_logprobs"
+    },
+    "vllm": "0.33.0",
+    "transformers": "5.20.2",
+    "torch": "2.14.0"
+  },
+  "scorers": {
+    "dprm": {
+      "source": {
+        "question_sha256": "121be0908fe70344faa33e19efc835f3ed8505c1b3ecb5d02f7fc5b7b2db5108",
+        "model": {
+          "path": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next/Qwen2.5-14B-Instruct",
+          "repo": "Qwen/Qwen2.5-14B-Instruct"
+        },
+        "batch_size": 48,
+        "seed": 0,
+        "k": 10,
+        "generation": {
+          "max_tokens": 1024,
+          "max_model_len": 4096,
+          "max_num_batched_tokens": 8192,
+          "gpu_memory_utilization": 0.92,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "top_logprobs": 20,
+          "logprobs_mode": "raw_logprobs"
+        },
+        "vllm": "0.33.0",
+        "transformers": "5.20.2",
+        "torch": "2.14.0"
+      },
+      "scorer": "dprm",
+      "path": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next",
+      "max_context": 8192,
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6"
+    },
+    "versa": {
+      "source": {
+        "question_sha256": "121be0908fe70344faa33e19efc835f3ed8505c1b3ecb5d02f7fc5b7b2db5108",
+        "model": {
+          "path": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next/Qwen2.5-14B-Instruct",
+          "repo": "Qwen/Qwen2.5-14B-Instruct"
+        },
+        "batch_size": 48,
+        "seed": 0,
+        "k": 10,
+        "generation": {
+          "max_tokens": 1024,
+          "max_model_len": 4096,
+          "max_num_batched_tokens": 8192,
+          "gpu_memory_utilization": 0.92,
+          "temperature": 0.7,
+          "top_p": 0.9,
+          "top_logprobs": 20,
+          "logprobs_mode": "raw_logprobs"
+        },
+        "vllm": "0.33.0",
+        "transformers": "5.20.2",
+        "torch": "2.14.0"
+      },
+      "scorer": "versa",
+      "path": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models",
+      "max_context": 8192,
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6"
+    }
+  }
+}

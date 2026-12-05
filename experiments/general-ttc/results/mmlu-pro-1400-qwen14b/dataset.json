@@ -1,0 +1,8 @@
+{
+  "dataset": "mmlu-pro-1400",
+  "questions": 1400,
+  "categories": 14,
+  "per_category": 100,
+  "question_sha256": "121be0908fe70344faa33e19efc835f3ed8505c1b3ecb5d02f7fc5b7b2db5108",
+  "source_sha256": "b81c5fcf76501e1f7ad7624045380c745fa3c8f938777c3b91a43df39f2db4eb"
+}
