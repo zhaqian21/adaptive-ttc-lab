@@ -1,0 +1,360 @@
+{
+  "decomposition": {
+    "agieval:qwen-dprm": {
+      "n": 1865,
+      "stop5_rate": 52.8,
+      "prev_overturn": 12,
+      "missed_rescue": 16,
+      "gate_net_pp": -0.21,
+      "pm_rescue": 12,
+      "pm_regress": 11,
+      "pm_net_pp": 0.05,
+      "total_delta_pp": -0.16,
+      "f10_acc": 65.84,
+      "s5_acc": 65.63,
+      "agpv_acc": 65.68
+    },
+    "agieval:qwen-versa": {
+      "n": 1865,
+      "stop5_rate": 52.8,
+      "prev_overturn": 9,
+      "missed_rescue": 11,
+      "gate_net_pp": -0.11,
+      "pm_rescue": 35,
+      "pm_regress": 27,
+      "pm_net_pp": 0.43,
+      "total_delta_pp": 0.32,
+      "f10_acc": 61.98,
+      "s5_acc": 61.88,
+      "agpv_acc": 62.31
+    },
+    "agieval:llama-dprm": {
+      "n": 1865,
+      "stop5_rate": 31.8,
+      "prev_overturn": 10,
+      "missed_rescue": 14,
+      "gate_net_pp": -0.21,
+      "pm_rescue": 18,
+      "pm_regress": 13,
+      "pm_net_pp": 0.27,
+      "total_delta_pp": 0.05,
+      "f10_acc": 64.77,
+      "s5_acc": 64.56,
+      "agpv_acc": 64.83
+    },
+    "agieval:llama-versa": {
+      "n": 1865,
+      "stop5_rate": 31.8,
+      "prev_overturn": 7,
+      "missed_rescue": 7,
+      "gate_net_pp": 0.0,
+      "pm_rescue": 46,
+      "pm_regress": 32,
+      "pm_net_pp": 0.75,
+      "total_delta_pp": 0.75,
+      "f10_acc": 58.34,
+      "s5_acc": 58.34,
+      "agpv_acc": 59.09
+    },
+    "bbh:qwen-dprm": {
+      "n": 6511,
+      "stop5_rate": 46.8,
+      "prev_overturn": 46,
+      "missed_rescue": 61,
+      "gate_net_pp": -0.23,
+      "pm_rescue": 139,
+      "pm_regress": 110,
+      "pm_net_pp": 0.45,
+      "total_delta_pp": 0.22,
+      "f10_acc": 67.92,
+      "s5_acc": 67.69,
+      "agpv_acc": 68.13
+    },
+    "bbh:qwen-versa": {
+      "n": 6511,
+      "stop5_rate": 46.8,
+      "prev_overturn": 32,
+      "missed_rescue": 38,
+      "gate_net_pp": -0.09,
+      "pm_rescue": 151,
+      "pm_regress": 113,
+      "pm_net_pp": 0.58,
+      "total_delta_pp": 0.49,
+      "f10_acc": 67.46,
+      "s5_acc": 67.36,
+      "agpv_acc": 67.95
+    },
+    "bbh:llama-dprm": {
+      "n": 6511,
+      "stop5_rate": 27.2,
+      "prev_overturn": 31,
+      "missed_rescue": 26,
+      "gate_net_pp": 0.08,
+      "pm_rescue": 165,
+      "pm_regress": 97,
+      "pm_net_pp": 1.04,
+      "total_delta_pp": 1.12,
+      "f10_acc": 71.34,
+      "s5_acc": 71.42,
+      "agpv_acc": 72.46
+    },
+    "bbh:llama-versa": {
+      "n": 6511,
+      "stop5_rate": 27.2,
+      "prev_overturn": 20,
+      "missed_rescue": 10,
+      "gate_net_pp": 0.15,
+      "pm_rescue": 229,
+      "pm_regress": 120,
+      "pm_net_pp": 1.67,
+      "total_delta_pp": 1.83,
+      "f10_acc": 69.34,
+      "s5_acc": 69.5,
+      "agpv_acc": 71.17
+    },
+    "mmlu1400:qwen14b-dprm": {
+      "n": 1400,
+      "stop5_rate": 58.9,
+      "prev_overturn": 3,
+      "missed_rescue": 2,
+      "gate_net_pp": 0.07,
+      "pm_rescue": 7,
+      "pm_regress": 9,
+      "pm_net_pp": -0.14,
+      "total_delta_pp": -0.07,
+      "f10_acc": 69.71,
+      "s5_acc": 69.79,
+      "agpv_acc": 69.64
+    },
+    "mmlu1400:qwen14b-versa": {
+      "n": 1400,
+      "stop5_rate": 58.9,
+      "prev_overturn": 8,
+      "missed_rescue": 4,
+      "gate_net_pp": 0.29,
+      "pm_rescue": 17,
+      "pm_regress": 20,
+      "pm_net_pp": -0.21,
+      "total_delta_pp": 0.07,
+      "f10_acc": 68.36,
+      "s5_acc": 68.64,
+      "agpv_acc": 68.43
+    },
+    "agieval:qwen14b-dprm": {
+      "n": 1865,
+      "stop5_rate": 62.73,
+      "gate_net_pp": 0.16,
+      "pm_rescue": 16,
+      "pm_regress": 14,
+      "pm_net_pp": 0.1,
+      "total_delta_pp": 0.26,
+      "f10_acc": 71.05,
+      "s5_acc": 71.21,
+      "agpv_acc": 71.31
+    },
+    "agieval:qwen14b-versa": {
+      "n": 1865,
+      "stop5_rate": 62.73,
+      "gate_net_pp": 0.22,
+      "pm_rescue": 25,
+      "pm_regress": 23,
+      "pm_net_pp": 0.11,
+      "total_delta_pp": 0.33,
+      "f10_acc": 70.13,
+      "s5_acc": 70.35,
+      "agpv_acc": 70.46
+    },
+    "bbh:qwen14b-dprm": {
+      "n": 6511,
+      "stop5_rate": 61.79,
+      "gate_net_pp": 0.41,
+      "pm_rescue": 149,
+      "pm_regress": 58,
+      "pm_net_pp": 1.4,
+      "total_delta_pp": 1.81,
+      "f10_acc": 79.79,
+      "s5_acc": 80.2,
+      "agpv_acc": 81.6
+    },
+    "bbh:qwen14b-versa": {
+      "n": 6511,
+      "stop5_rate": 61.79,
+      "gate_net_pp": 0.48,
+      "pm_rescue": 153,
+      "pm_regress": 78,
+      "pm_net_pp": 1.15,
+      "total_delta_pp": 1.63,
+      "f10_acc": 79.68,
+      "s5_acc": 80.16,
+      "agpv_acc": 81.31
+    }
+  },
+  "bbh_format": {
+    "bbh:qwen-dprm": {
+      "option-letter": {
+        "n": 4074,
+        "fixed10_min": 69.81,
+        "stop5_min": 69.59,
+        "agpv_g3": 70.57,
+        "delta_vs_f10": 0.76,
+        "stop5_rate": 44.1
+      },
+      "short-answer": {
+        "n": 2437,
+        "fixed10_min": 64.75,
+        "stop5_min": 64.51,
+        "agpv_g3": 64.05,
+        "delta_vs_f10": -0.7,
+        "stop5_rate": 51.3
+      }
+    },
+    "bbh:qwen-versa": {
+      "option-letter": {
+        "n": 4074,
+        "fixed10_min": 69.1,
+        "stop5_min": 68.97,
+        "agpv_g3": 70.05,
+        "delta_vs_f10": 0.96,
+        "stop5_rate": 44.1
+      },
+      "short-answer": {
+        "n": 2437,
+        "fixed10_min": 64.71,
+        "stop5_min": 64.67,
+        "agpv_g3": 64.42,
+        "delta_vs_f10": -0.29,
+        "stop5_rate": 51.3
+      }
+    },
+    "bbh:llama-dprm": {
+      "option-letter": {
+        "n": 4074,
+        "fixed10_min": 71.53,
+        "stop5_min": 71.58,
+        "agpv_g3": 72.7,
+        "delta_vs_f10": 1.18,
+        "stop5_rate": 28.9
+      },
+      "short-answer": {
+        "n": 2437,
+        "fixed10_min": 71.03,
+        "stop5_min": 71.15,
+        "agpv_g3": 72.06,
+        "delta_vs_f10": 1.03,
+        "stop5_rate": 24.3
+      }
+    },
+    "bbh:llama-versa": {
+      "option-letter": {
+        "n": 4074,
+        "fixed10_min": 69.59,
+        "stop5_min": 69.69,
+        "agpv_g3": 71.28,
+        "delta_vs_f10": 1.69,
+        "stop5_rate": 28.9
+      },
+      "short-answer": {
+        "n": 2437,
+        "fixed10_min": 68.94,
+        "stop5_min": 69.18,
+        "agpv_g3": 70.99,
+        "delta_vs_f10": 2.05,
+        "stop5_rate": 24.3
+      }
+    }
+  },
+  "mmlu_domain": {
+    "mmlu1400:qwen14b-dprm": {
+      "STEM": {
+        "n": 600,
+        "fixed10_min": 77.17,
+        "stop5_min": 77.17,
+        "agpv_g3": 76.67,
+        "delta_vs_f10": -0.5,
+        "stop5_rate": 56.2
+      },
+      "Non-STEM": {
+        "n": 800,
+        "fixed10_min": 64.12,
+        "stop5_min": 64.25,
+        "agpv_g3": 64.38,
+        "delta_vs_f10": 0.25,
+        "stop5_rate": 60.9
+      }
+    },
+    "mmlu1400:qwen14b-versa": {
+      "STEM": {
+        "n": 600,
+        "fixed10_min": 75.33,
+        "stop5_min": 75.5,
+        "agpv_g3": 76.17,
+        "delta_vs_f10": 0.83,
+        "stop5_rate": 56.2
+      },
+      "Non-STEM": {
+        "n": 800,
+        "fixed10_min": 63.12,
+        "stop5_min": 63.5,
+        "agpv_g3": 62.62,
+        "delta_vs_f10": -0.5,
+        "stop5_rate": 60.9
+      }
+    },
+    "mmlu12032:qwen-dprm": {
+      "STEM": {
+        "n": 5878,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      },
+      "Non-STEM": {
+        "n": 6154,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      }
+    },
+    "mmlu12032:qwen-versa": {
+      "STEM": {
+        "n": 5878,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      },
+      "Non-STEM": {
+        "n": 6154,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      }
+    },
+    "mmlu12032:llama-dprm": {
+      "STEM": {
+        "n": 5878,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      },
+      "Non-STEM": {
+        "n": 6154,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      }
+    },
+    "mmlu12032:llama-versa": {
+      "STEM": {
+        "n": 5878,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      },
+      "Non-STEM": {
+        "n": 6154,
+        "vote10": 0.0,
+        "stop5_min": 0.0,
+        "fixed10_min": 0.0
+      }
+    }
+  }
+}
