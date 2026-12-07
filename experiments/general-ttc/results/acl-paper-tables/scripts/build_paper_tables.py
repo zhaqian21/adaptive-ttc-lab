@@ -177,5 +177,40 @@ lines.append(
 )
 lines.append("")
 
+# ---- Table 5: Experiment H (Open-Ended MATH-500 & GPQA-Diamond Boundary Condition) ----
+h_path = SCRATCH / "exp_h_open_ended.json"
+if h_path.exists():
+    h = json.loads(h_path.read_text(encoding="utf-8"))
+    lines.append("## Table 5: Open-Ended Generalization & Boundary-Condition Audit (Experiment H)")
+    lines.append("")
+    lines.append("Evaluates AGPV (`m=5, γ=3`) outside the 18-setting main grid: (1) **MATH-500** (`N=500`, open-ended symbolic math, non-MCQ), and (2) **GPQA-Diamond** (`N=198`, PhD-level science QA where 7B/8B generators are near-random).")
+    lines.append("")
+    lines.append("| Setting | N | Stop5% | Stop5Acc | Vote@10 | EqTok-min | EqTok-g3 | F10-min | **AGPV** | Δ vs EqMin | 20× Perm Δ vs EqMin (pos/20) | Tok% | PRM% |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    order_h = [
+        ("math500:llama-dprm-e2", "MATH-500 · Llama-8B + dPRM (E2)"),
+        ("math500:llama-dprm-e4", "MATH-500 · Llama-8B + dPRM (E4)"),
+        ("math500:qwen-dprm-mean", "MATH-500 · Qwen-7B + dPRM (mean)*"),
+        ("gpqa:qwen-dprm", "GPQA-Diamond · Qwen-7B + dPRM"),
+        ("gpqa:qwen-versa", "GPQA-Diamond · Qwen-7B + VersaPRM"),
+        ("gpqa:llama-dprm", "GPQA-Diamond · Llama-8B + dPRM"),
+        ("gpqa:llama-versa", "GPQA-Diamond · Llama-8B + VersaPRM"),
+    ]
+    for k, label in order_h:
+        if k not in h:
+            continue
+        r = h[k]
+        pm = r["perm20"]
+        lines.append(
+            f"| {label} | {r['n']} | {r['stop5_rate']:.1f}% | **{r['stop5_acc']:.1f}%** | "
+            f"{r['vote10']:.2f} | {r['eqtok_min']:.2f} | {r['eqtok_g3']:.2f} | {r['f10_min']:.2f} | "
+            f"**{r['agpv']:.2f}** | {r['d_eqtok_min']:+.2f} | "
+            f"{pm['d_eqtok_min_mean']:+.2f} ± {pm['d_eqtok_min_std']:.2f} ({pm['d_eqtok_min_pos']}/20) | "
+            f"{r['tok_pct']:.1f}% | {r['prm_pct']:.1f}% |"
+        )
+    lines.append("")
+    lines.append("*Note: `MATH-500 · Qwen-7B + dPRM (mean)` uses trajectory-level `mean_reward` (step rewards not logged in that archive), whereas `Llama-8B + dPRM (E2/E4)` and all 4 `GPQA-Diamond` runs use exact `step_rewards`/`step_scores`. **Diagnostic takeaway**: AGPV transfers cleanly to open-ended symbolic math (`Stop5Acc = 93.4%–94.6%`, 18/20–20/20 permutations positive) and cleanly fails when a weak generator collapses into systematic misconception on out-of-capability PhD science (`GPQA-Diamond`, `Stop5Acc = 50.9%–56.5%`), giving an observable deployment criterion (`Stop5Acc` on dev).*")
+    lines.append("")
+
 (ART / "acl_paper_tables.md").write_text("\n".join(lines), encoding="utf-8")
 print("[DONE] Updated acl_paper_tables.md")
