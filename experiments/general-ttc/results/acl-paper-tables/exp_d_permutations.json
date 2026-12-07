@@ -1,0 +1,1190 @@
+{
+  "mmlu:qwen-dprm": {
+    "bench": "mmlu",
+    "gen": "qwen",
+    "prm": "dprm",
+    "n": 12032,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 67.183,
+      "std": 0.085,
+      "min": 66.963,
+      "max": 67.271,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 66.848,
+      "std": 0.123,
+      "min": 66.673,
+      "max": 67.077,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 66.937,
+      "std": 0.119,
+      "min": 66.77,
+      "max": 67.097,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.335,
+      "std": 0.122,
+      "min": 0.169,
+      "max": 0.54,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.246,
+      "std": 0.133,
+      "min": 0.032,
+      "max": 0.458,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": -0.828,
+      "std": 0.087,
+      "min": -1.039,
+      "max": -0.723,
+      "pos_rate": 0
+    },
+    "tok_pct": {
+      "mean": 75.014,
+      "std": 0.179,
+      "min": 74.636,
+      "max": 75.39,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 42.406,
+      "std": 0.211,
+      "min": 42.013,
+      "max": 42.902,
+      "pos_rate": 20
+    },
+    "orig_agpv": 67.0795,
+    "orig_d_eqtok_min": 0.1029,
+    "orig_d_eqtok_g3": -0.0177
+  },
+  "mmlu:qwen-versa": {
+    "bench": "mmlu",
+    "gen": "qwen",
+    "prm": "versa",
+    "n": 12032,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 64.993,
+      "std": 0.055,
+      "min": 64.902,
+      "max": 65.101,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 64.593,
+      "std": 0.122,
+      "min": 64.294,
+      "max": 64.801,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 64.765,
+      "std": 0.114,
+      "min": 64.523,
+      "max": 64.973,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.4,
+      "std": 0.133,
+      "min": 0.184,
+      "max": 0.633,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.228,
+      "std": 0.115,
+      "min": 0.012,
+      "max": 0.417,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": -0.486,
+      "std": 0.058,
+      "min": -0.59,
+      "max": -0.391,
+      "pos_rate": 0
+    },
+    "tok_pct": {
+      "mean": 74.956,
+      "std": 0.203,
+      "min": 74.627,
+      "max": 75.329,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 42.562,
+      "std": 0.275,
+      "min": 42.088,
+      "max": 43.019,
+      "pos_rate": 20
+    },
+    "orig_agpv": 64.9435,
+    "orig_d_eqtok_min": 0.4469,
+    "orig_d_eqtok_g3": 0.3195
+  },
+  "mmlu:llama-dprm": {
+    "bench": "mmlu",
+    "gen": "llama",
+    "prm": "dprm",
+    "n": 12032,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 66.981,
+      "std": 0.061,
+      "min": 66.847,
+      "max": 67.163,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 66.437,
+      "std": 0.097,
+      "min": 66.264,
+      "max": 66.681,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 66.616,
+      "std": 0.109,
+      "min": 66.422,
+      "max": 66.857,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.544,
+      "std": 0.118,
+      "min": 0.257,
+      "max": 0.737,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.365,
+      "std": 0.129,
+      "min": 0.081,
+      "max": 0.604,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": -0.274,
+      "std": 0.055,
+      "min": -0.391,
+      "max": -0.125,
+      "pos_rate": 0
+    },
+    "tok_pct": {
+      "mean": 85.986,
+      "std": 0.127,
+      "min": 85.704,
+      "max": 86.168,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 26.889,
+      "std": 0.167,
+      "min": 26.679,
+      "max": 27.211,
+      "pos_rate": 20
+    },
+    "orig_agpv": 66.9382,
+    "orig_d_eqtok_min": 0.659,
+    "orig_d_eqtok_g3": 0.5575
+  },
+  "mmlu:llama-versa": {
+    "bench": "mmlu",
+    "gen": "llama",
+    "prm": "versa",
+    "n": 12032,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 63.944,
+      "std": 0.052,
+      "min": 63.855,
+      "max": 64.071,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 63.728,
+      "std": 0.127,
+      "min": 63.476,
+      "max": 63.934,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 63.708,
+      "std": 0.114,
+      "min": 63.517,
+      "max": 63.881,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.217,
+      "std": 0.138,
+      "min": -0.021,
+      "max": 0.487,
+      "pos_rate": 19
+    },
+    "d_eqtok_g3": {
+      "mean": 0.236,
+      "std": 0.121,
+      "min": 0.065,
+      "max": 0.5,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": -0.418,
+      "std": 0.048,
+      "min": -0.49,
+      "max": -0.291,
+      "pos_rate": 0
+    },
+    "tok_pct": {
+      "mean": 85.85,
+      "std": 0.168,
+      "min": 85.526,
+      "max": 86.095,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 26.993,
+      "std": 0.26,
+      "min": 26.637,
+      "max": 27.61,
+      "pos_rate": 20
+    },
+    "orig_agpv": 63.9628,
+    "orig_d_eqtok_min": 0.2715,
+    "orig_d_eqtok_g3": 0.2515
+  },
+  "mmlu:qwen14b-dprm": {
+    "bench": "mmlu",
+    "gen": "qwen14b",
+    "prm": "dprm",
+    "n": 12032,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 73.178,
+      "std": 0.058,
+      "min": 73.063,
+      "max": 73.263,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 72.599,
+      "std": 0.107,
+      "min": 72.431,
+      "max": 72.822,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 72.674,
+      "std": 0.096,
+      "min": 72.468,
+      "max": 72.846,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.579,
+      "std": 0.126,
+      "min": 0.291,
+      "max": 0.739,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.504,
+      "std": 0.116,
+      "min": 0.218,
+      "max": 0.762,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": -0.522,
+      "std": 0.065,
+      "min": -0.673,
+      "max": -0.416,
+      "pos_rate": 0
+    },
+    "tok_pct": {
+      "mean": 64.089,
+      "std": 0.133,
+      "min": 63.83,
+      "max": 64.308,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 56.627,
+      "std": 0.132,
+      "min": 56.383,
+      "max": 56.807,
+      "pos_rate": 20
+    },
+    "orig_agpv": 73.2463,
+    "orig_d_eqtok_min": 0.5673,
+    "orig_d_eqtok_g3": 0.5633
+  },
+  "mmlu:qwen14b-versa": {
+    "bench": "mmlu",
+    "gen": "qwen14b",
+    "prm": "versa",
+    "n": 12032,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 71.749,
+      "std": 0.053,
+      "min": 71.667,
+      "max": 71.875,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 71.087,
+      "std": 0.129,
+      "min": 70.815,
+      "max": 71.328,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 71.227,
+      "std": 0.136,
+      "min": 70.972,
+      "max": 71.511,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.662,
+      "std": 0.126,
+      "min": 0.381,
+      "max": 0.852,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.522,
+      "std": 0.124,
+      "min": 0.198,
+      "max": 0.701,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": -0.18,
+      "std": 0.056,
+      "min": -0.258,
+      "max": -0.033,
+      "pos_rate": 0
+    },
+    "tok_pct": {
+      "mean": 64.182,
+      "std": 0.129,
+      "min": 63.928,
+      "max": 64.393,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 56.627,
+      "std": 0.132,
+      "min": 56.383,
+      "max": 56.807,
+      "pos_rate": 20
+    },
+    "orig_agpv": 71.8501,
+    "orig_d_eqtok_min": 0.6217,
+    "orig_d_eqtok_g3": 0.5535
+  },
+  "agieval:qwen-dprm": {
+    "bench": "agieval",
+    "gen": "qwen",
+    "prm": "dprm",
+    "n": 1865,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 65.507,
+      "std": 0.295,
+      "min": 64.987,
+      "max": 66.005,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 65.101,
+      "std": 0.47,
+      "min": 64.128,
+      "max": 65.893,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 65.116,
+      "std": 0.501,
+      "min": 64.074,
+      "max": 65.977,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.405,
+      "std": 0.415,
+      "min": -0.372,
+      "max": 1.02,
+      "pos_rate": 17
+    },
+    "d_eqtok_g3": {
+      "mean": 0.391,
+      "std": 0.398,
+      "min": -0.508,
+      "max": 1.073,
+      "pos_rate": 17
+    },
+    "d_f10_min": {
+      "mean": -0.375,
+      "std": 0.324,
+      "min": -0.965,
+      "max": 0.214,
+      "pos_rate": 2
+    },
+    "tok_pct": {
+      "mean": 59.616,
+      "std": 0.362,
+      "min": 58.772,
+      "max": 60.151,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 52.606,
+      "std": 0.434,
+      "min": 51.957,
+      "max": 53.727,
+      "pos_rate": 20
+    },
+    "orig_agpv": 65.6836,
+    "orig_d_eqtok_min": 0.4826,
+    "orig_d_eqtok_g3": 0.3231
+  },
+  "agieval:qwen-versa": {
+    "bench": "agieval",
+    "gen": "qwen",
+    "prm": "versa",
+    "n": 1865,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 62.453,
+      "std": 0.221,
+      "min": 62.091,
+      "max": 63.056,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 61.908,
+      "std": 0.369,
+      "min": 61.138,
+      "max": 62.501,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 62.058,
+      "std": 0.335,
+      "min": 61.455,
+      "max": 62.787,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.545,
+      "std": 0.357,
+      "min": -0.161,
+      "max": 1.331,
+      "pos_rate": 19
+    },
+    "d_eqtok_g3": {
+      "mean": 0.395,
+      "std": 0.319,
+      "min": -0.177,
+      "max": 1.226,
+      "pos_rate": 18
+    },
+    "d_f10_min": {
+      "mean": 0.488,
+      "std": 0.204,
+      "min": 0.161,
+      "max": 1.019,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 59.664,
+      "std": 0.361,
+      "min": 58.82,
+      "max": 60.19,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 52.606,
+      "std": 0.434,
+      "min": 51.957,
+      "max": 53.727,
+      "pos_rate": 20
+    },
+    "orig_agpv": 62.3056,
+    "orig_d_eqtok_min": 0.6493,
+    "orig_d_eqtok_g3": 0.1703
+  },
+  "agieval:llama-dprm": {
+    "bench": "agieval",
+    "gen": "llama",
+    "prm": "dprm",
+    "n": 1865,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 64.855,
+      "std": 0.228,
+      "min": 64.397,
+      "max": 65.308,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 64.211,
+      "std": 0.347,
+      "min": 63.766,
+      "max": 64.898,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 64.644,
+      "std": 0.311,
+      "min": 64.244,
+      "max": 65.219,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.644,
+      "std": 0.436,
+      "min": -0.214,
+      "max": 1.268,
+      "pos_rate": 17
+    },
+    "d_eqtok_g3": {
+      "mean": 0.211,
+      "std": 0.365,
+      "min": -0.421,
+      "max": 0.715,
+      "pos_rate": 16
+    },
+    "d_f10_min": {
+      "mean": 0.201,
+      "std": 0.245,
+      "min": -0.322,
+      "max": 0.643,
+      "pos_rate": 17
+    },
+    "tok_pct": {
+      "mean": 74.488,
+      "std": 0.433,
+      "min": 73.684,
+      "max": 75.612,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 32.024,
+      "std": 0.589,
+      "min": 30.831,
+      "max": 33.137,
+      "pos_rate": 20
+    },
+    "orig_agpv": 64.8257,
+    "orig_d_eqtok_min": -0.2145,
+    "orig_d_eqtok_g3": -0.3728
+  },
+  "agieval:llama-versa": {
+    "bench": "agieval",
+    "gen": "llama",
+    "prm": "versa",
+    "n": 1865,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 59.0,
+      "std": 0.109,
+      "min": 58.874,
+      "max": 59.249,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 58.096,
+      "std": 0.279,
+      "min": 57.507,
+      "max": 58.558,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 58.605,
+      "std": 0.284,
+      "min": 58.177,
+      "max": 59.28,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.904,
+      "std": 0.312,
+      "min": 0.369,
+      "max": 1.635,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.395,
+      "std": 0.32,
+      "min": -0.298,
+      "max": 1.008,
+      "pos_rate": 18
+    },
+    "d_f10_min": {
+      "mean": 0.668,
+      "std": 0.131,
+      "min": 0.483,
+      "max": 0.965,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 74.526,
+      "std": 0.432,
+      "min": 73.721,
+      "max": 75.649,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 32.024,
+      "std": 0.589,
+      "min": 30.831,
+      "max": 33.137,
+      "pos_rate": 20
+    },
+    "orig_agpv": 59.0885,
+    "orig_d_eqtok_min": 0.6698,
+    "orig_d_eqtok_g3": 0.0555
+  },
+  "agieval:qwen14b-dprm": {
+    "bench": "agieval",
+    "gen": "qwen14b",
+    "prm": "dprm",
+    "n": 1865,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 71.185,
+      "std": 0.21,
+      "min": 70.831,
+      "max": 71.743,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 71.089,
+      "std": 0.367,
+      "min": 70.309,
+      "max": 71.88,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 71.269,
+      "std": 0.333,
+      "min": 70.592,
+      "max": 71.82,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.096,
+      "std": 0.32,
+      "min": -0.513,
+      "max": 0.897,
+      "pos_rate": 11
+    },
+    "d_eqtok_g3": {
+      "mean": -0.084,
+      "std": 0.279,
+      "min": -0.497,
+      "max": 0.509,
+      "pos_rate": 9
+    },
+    "d_f10_min": {
+      "mean": 0.121,
+      "std": 0.212,
+      "min": -0.214,
+      "max": 0.697,
+      "pos_rate": 15
+    },
+    "tok_pct": {
+      "mean": 52.667,
+      "std": 0.393,
+      "min": 52.131,
+      "max": 53.467,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 63.083,
+      "std": 0.576,
+      "min": 61.716,
+      "max": 63.861,
+      "pos_rate": 20
+    },
+    "orig_agpv": 71.3137,
+    "orig_d_eqtok_min": 0.4013,
+    "orig_d_eqtok_g3": 0.3854
+  },
+  "agieval:qwen14b-versa": {
+    "bench": "agieval",
+    "gen": "qwen14b",
+    "prm": "versa",
+    "n": 1865,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 70.453,
+      "std": 0.177,
+      "min": 70.134,
+      "max": 70.777,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 69.89,
+      "std": 0.346,
+      "min": 69.311,
+      "max": 70.374,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 70.043,
+      "std": 0.346,
+      "min": 69.462,
+      "max": 70.539,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.563,
+      "std": 0.342,
+      "min": 0.072,
+      "max": 1.152,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.41,
+      "std": 0.271,
+      "min": -0.058,
+      "max": 0.992,
+      "pos_rate": 19
+    },
+    "d_f10_min": {
+      "mean": 0.284,
+      "std": 0.169,
+      "min": 0.0,
+      "max": 0.59,
+      "pos_rate": 19
+    },
+    "tok_pct": {
+      "mean": 52.708,
+      "std": 0.393,
+      "min": 52.176,
+      "max": 53.511,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 63.083,
+      "std": 0.576,
+      "min": 61.716,
+      "max": 63.861,
+      "pos_rate": 20
+    },
+    "orig_agpv": 70.4558,
+    "orig_d_eqtok_min": 1.3884,
+    "orig_d_eqtok_g3": 1.0615
+  },
+  "bbh:qwen-dprm": {
+    "bench": "bbh",
+    "gen": "qwen",
+    "prm": "dprm",
+    "n": 6511,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 68.187,
+      "std": 0.143,
+      "min": 67.977,
+      "max": 68.392,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 67.51,
+      "std": 0.203,
+      "min": 67.137,
+      "max": 67.945,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 67.934,
+      "std": 0.15,
+      "min": 67.653,
+      "max": 68.164,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.677,
+      "std": 0.242,
+      "min": 0.124,
+      "max": 1.107,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.253,
+      "std": 0.171,
+      "min": -0.095,
+      "max": 0.632,
+      "pos_rate": 17
+    },
+    "d_f10_min": {
+      "mean": 0.301,
+      "std": 0.152,
+      "min": 0.092,
+      "max": 0.507,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 70.076,
+      "std": 0.284,
+      "min": 69.548,
+      "max": 70.559,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 46.877,
+      "std": 0.378,
+      "min": 46.122,
+      "max": 47.55,
+      "pos_rate": 20
+    },
+    "orig_agpv": 68.1309,
+    "orig_d_eqtok_min": 0.6002,
+    "orig_d_eqtok_g3": 0.0517
+  },
+  "bbh:qwen-versa": {
+    "bench": "bbh",
+    "gen": "qwen",
+    "prm": "versa",
+    "n": 6511,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 67.834,
+      "std": 0.096,
+      "min": 67.67,
+      "max": 68.023,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 66.928,
+      "std": 0.183,
+      "min": 66.651,
+      "max": 67.363,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 67.38,
+      "std": 0.176,
+      "min": 67.056,
+      "max": 67.671,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 0.905,
+      "std": 0.218,
+      "min": 0.52,
+      "max": 1.265,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.454,
+      "std": 0.209,
+      "min": 0.014,
+      "max": 0.829,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": 0.391,
+      "std": 0.098,
+      "min": 0.23,
+      "max": 0.568,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 70.248,
+      "std": 0.282,
+      "min": 69.728,
+      "max": 70.723,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 46.877,
+      "std": 0.378,
+      "min": 46.122,
+      "max": 47.55,
+      "pos_rate": 20
+    },
+    "orig_agpv": 67.9466,
+    "orig_d_eqtok_min": 0.9675,
+    "orig_d_eqtok_g3": 0.4298
+  },
+  "bbh:llama-dprm": {
+    "bench": "bbh",
+    "gen": "llama",
+    "prm": "dprm",
+    "n": 6511,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 72.47,
+      "std": 0.085,
+      "min": 72.339,
+      "max": 72.631,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 71.093,
+      "std": 0.193,
+      "min": 70.682,
+      "max": 71.358,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 72.072,
+      "std": 0.144,
+      "min": 71.795,
+      "max": 72.286,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 1.376,
+      "std": 0.197,
+      "min": 1.043,
+      "max": 1.78,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.398,
+      "std": 0.166,
+      "min": 0.053,
+      "max": 0.626,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": 1.127,
+      "std": 0.103,
+      "min": 0.937,
+      "max": 1.305,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 84.214,
+      "std": 0.215,
+      "min": 83.751,
+      "max": 84.514,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 27.12,
+      "std": 0.363,
+      "min": 26.417,
+      "max": 27.861,
+      "pos_rate": 20
+    },
+    "orig_agpv": 72.462,
+    "orig_d_eqtok_min": 1.4772,
+    "orig_d_eqtok_g3": 0.5583
+  },
+  "bbh:llama-versa": {
+    "bench": "bbh",
+    "gen": "llama",
+    "prm": "versa",
+    "n": 6511,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 71.113,
+      "std": 0.039,
+      "min": 71.049,
+      "max": 71.172,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 68.918,
+      "std": 0.148,
+      "min": 68.551,
+      "max": 69.216,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 70.437,
+      "std": 0.143,
+      "min": 70.162,
+      "max": 70.69,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 2.194,
+      "std": 0.151,
+      "min": 1.925,
+      "max": 2.605,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.676,
+      "std": 0.133,
+      "min": 0.451,
+      "max": 0.903,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": 1.778,
+      "std": 0.045,
+      "min": 1.674,
+      "max": 1.828,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 84.254,
+      "std": 0.213,
+      "min": 83.784,
+      "max": 84.554,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 27.12,
+      "std": 0.363,
+      "min": 26.417,
+      "max": 27.861,
+      "pos_rate": 20
+    },
+    "orig_agpv": 71.1719,
+    "orig_d_eqtok_min": 2.1062,
+    "orig_d_eqtok_g3": 0.9301
+  },
+  "bbh:qwen14b-dprm": {
+    "bench": "bbh",
+    "gen": "qwen14b",
+    "prm": "dprm",
+    "n": 6511,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 81.609,
+      "std": 0.085,
+      "min": 81.37,
+      "max": 81.785,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 79.935,
+      "std": 0.191,
+      "min": 79.597,
+      "max": 80.294,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 81.055,
+      "std": 0.132,
+      "min": 80.807,
+      "max": 81.266,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 1.674,
+      "std": 0.221,
+      "min": 1.321,
+      "max": 2.112,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.554,
+      "std": 0.156,
+      "min": 0.277,
+      "max": 0.855,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": 1.84,
+      "std": 0.1,
+      "min": 1.582,
+      "max": 2.043,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 58.034,
+      "std": 0.188,
+      "min": 57.739,
+      "max": 58.322,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 61.68,
+      "std": 0.24,
+      "min": 61.25,
+      "max": 62.018,
+      "pos_rate": 20
+    },
+    "orig_agpv": 81.6004,
+    "orig_d_eqtok_min": 1.6516,
+    "orig_d_eqtok_g3": 0.6668
+  },
+  "bbh:qwen14b-versa": {
+    "bench": "bbh",
+    "gen": "qwen14b",
+    "prm": "versa",
+    "n": 6511,
+    "n_perm": 20,
+    "agpv": {
+      "mean": 81.304,
+      "std": 0.047,
+      "min": 81.201,
+      "max": 81.431,
+      "pos_rate": 20
+    },
+    "eqtok_min": {
+      "mean": 79.678,
+      "std": 0.121,
+      "min": 79.517,
+      "max": 79.937,
+      "pos_rate": 20
+    },
+    "eqtok_g3": {
+      "mean": 80.726,
+      "std": 0.183,
+      "min": 80.348,
+      "max": 81.141,
+      "pos_rate": 20
+    },
+    "d_eqtok_min": {
+      "mean": 1.626,
+      "std": 0.133,
+      "min": 1.402,
+      "max": 1.905,
+      "pos_rate": 20
+    },
+    "d_eqtok_g3": {
+      "mean": 0.578,
+      "std": 0.178,
+      "min": 0.183,
+      "max": 0.915,
+      "pos_rate": 20
+    },
+    "d_f10_min": {
+      "mean": 1.618,
+      "std": 0.041,
+      "min": 1.536,
+      "max": 1.705,
+      "pos_rate": 20
+    },
+    "tok_pct": {
+      "mean": 58.193,
+      "std": 0.188,
+      "min": 57.888,
+      "max": 58.484,
+      "pos_rate": 20
+    },
+    "stop_rate": {
+      "mean": 61.68,
+      "std": 0.24,
+      "min": 61.25,
+      "max": 62.018,
+      "pos_rate": 20
+    },
+    "orig_agpv": 81.3086,
+    "orig_d_eqtok_min": 1.6195,
+    "orig_d_eqtok_g3": 0.7858
+  }
+}
