@@ -96,3 +96,19 @@ Independently permuting the 10 sampled candidates per question 20 times (`N_PERM
 | `bbh:qwen14b-dprm` | 81.60% | 81.61 ± 0.09% | **+1.67 ± 0.22** (20/20) | **+0.55 ± 0.16** (20/20) |
 | `bbh:qwen14b-versa` | 81.31% | 81.30 ± 0.05% | **+1.63 ± 0.13** (20/20) | **+0.58 ± 0.18** (20/20) |
 | **Macro Avg (18)** | — | — | **+0.80 (avg std 0.23, 18/18 positive)** | **+0.37 (avg std 0.21, 17/18 positive)** |
+
+## Table 5: Open-Ended Generalization & Boundary-Condition Audit (Experiment H)
+
+Evaluates AGPV (`m=5, γ=3`) outside the 18-setting main grid: (1) **MATH-500** (`N=500`, open-ended symbolic math, non-MCQ), and (2) **GPQA-Diamond** (`N=198`, PhD-level science QA where 7B/8B generators are near-random).
+
+| Setting | N | Stop5% | Stop5Acc | Vote@10 | EqTok-min | EqTok-g3 | F10-min | **AGPV** | Δ vs EqMin | 20× Perm Δ vs EqMin (pos/20) | Tok% | PRM% |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| MATH-500 · Llama-8B + dPRM (E2) | 500 | 24.2% | **93.4%** | 61.00 | 64.37 | 64.37 | 65.20 | **65.40** | +1.03 | +0.74 ± 0.45 (19/20) | 89.0% | 75.8% |
+| MATH-500 · Llama-8B + dPRM (E4) | 500 | 18.6% | **94.6%** | 59.00 | 64.36 | 64.73 | 64.20 | **65.20** | +0.84 | +1.31 ± 0.36 (20/20) | 92.2% | 81.4% |
+| MATH-500 · Qwen-7B + dPRM (mean)* | 500 | 54.6% | **93.8%** | 75.80 | 78.69 | 77.91 | 80.40 | **79.60** | +0.91 | +0.60 ± 0.60 (18/20) | 69.1% | 45.4% |
+| GPQA-Diamond · Qwen-7B + dPRM | 198 | 27.8% | **50.9%** | 37.37 | 49.81 | 47.29 | 51.01 | **47.98** | -1.84 | -1.22 ± 1.30 (4/20) | 81.1% | 72.2% |
+| GPQA-Diamond · Qwen-7B + VersaPRM | 198 | 27.8% | **50.9%** | 37.37 | 41.23 | 41.94 | 42.42 | **41.41** | +0.19 | -0.13 ± 1.15 (7/20) | 81.0% | 72.2% |
+| GPQA-Diamond · Llama-8B + dPRM | 198 | 11.6% | **56.5%** | 35.86 | 41.67 | 42.55 | 40.91 | **41.41** | -0.25 | +0.12 ± 0.65 (8/20) | 94.6% | 88.4% |
+| GPQA-Diamond · Llama-8B + VersaPRM | 198 | 11.6% | **56.5%** | 35.86 | 41.03 | 41.03 | 41.41 | **42.42** | +1.39 | +0.70 ± 0.83 (16/20) | 94.6% | 88.4% |
+
+*Note: `MATH-500 · Qwen-7B + dPRM (mean)` uses trajectory-level `mean_reward` (step rewards not logged in that archive), whereas `Llama-8B + dPRM (E2/E4)` and all 4 `GPQA-Diamond` runs use exact `step_rewards`/`step_scores`. **Diagnostic takeaway**: AGPV transfers cleanly to open-ended symbolic math (`Stop5Acc = 93.4%–94.6%`, 18/20–20/20 permutations positive) and cleanly fails when a weak generator collapses into systematic misconception on out-of-capability PhD science (`GPQA-Diamond`, `Stop5Acc = 50.9%–56.5%`), giving an observable deployment criterion (`Stop5Acc` on dev).*
