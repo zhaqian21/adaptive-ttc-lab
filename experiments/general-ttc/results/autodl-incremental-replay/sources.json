@@ -1,0 +1,247 @@
+{
+  "additional_paths": {
+    "pool_builder.py": "auto_eval_pr_shutdown_14b.py",
+    "jobs/run_agieval_bbh_qwen14b.sh": "run_agieval_bbh_qwen14b.sh",
+    "jobs/agieval-qwen14b-20261206/config.json": "agieval-qwen14b-20261206/config.json",
+    "jobs/agieval-qwen14b-20261206/code/collect.py": "agieval-qwen14b-20261206/code/collect.py",
+    "jobs/bbh-qwen14b-20261206/config.json": "bbh-qwen14b-20261206/config.json",
+    "jobs/bbh-qwen14b-20261206/code/host.sh": "bbh-qwen14b-20261206/code/host.sh",
+    "jobs/bbh-qwen14b-20261206/shared/collect.py": "bbh-qwen14b-20261206/shared/collect.py",
+    "jobs/gpqa-truncation-extension-20261129/check_context.py": "gpqa-truncation-extension-20261129/check_context.py",
+    "jobs/gpqa-truncation-extension-20261129/pipeline.sh": "gpqa-truncation-extension-20261129/pipeline.sh",
+    "jobs/gpqa-truncation-extension-20261129/verify_extension.py": "gpqa-truncation-extension-20261129/verify_extension.py",
+    "jobs/gpqa-truncation-extension-20261129/code/gpqa-replay/compare_repair.py.patch": "gpqa-truncation-extension-20261129/code/gpqa-replay/compare_repair.py",
+    "jobs/gpqa-truncation-repair-20261129/pipeline.sh": "gpqa-truncation-repair-20261129/pipeline.sh",
+    "jobs/mmlu-pro-1400-qwen14b-20261203/config.json": "mmlu-pro-1400-qwen14b-20261203/config.json",
+    "jobs/mmlu-pro-1400-qwen14b-20261203/run_pairwise_judge_autodl.py": "mmlu-pro-1400-qwen14b-20261203/run_pairwise_judge_autodl.py",
+    "jobs/mmlu-pro-1400-qwen14b-20261203/results/summary_14b_mmlu1400.json": "mmlu-pro-1400-qwen14b-20261203/results/summary_14b_mmlu1400.json",
+    "agieval-qwen14b-replay-pool.jsonl.gz": "publish-agieval-bbh-qwen14b-20261206/agieval-qwen14b-replay-pool.jsonl.gz",
+    "bbh-qwen14b-replay-pool.jsonl.gz": "publish-agieval-bbh-qwen14b-20261206/bbh-qwen14b-replay-pool.jsonl.gz"
+  },
+  "already_archived_dependencies": {
+    "gpqa-truncation-extension-20261129/code/inference.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/inference.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/prepare.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/prepare.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/run.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/run.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/serve_dprm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_dprm.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/serve_prm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_prm.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/compare_extension.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/compare_extension.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/extend_repair.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/extend_repair.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/generate.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/generate.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/pools.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/pools.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/repair.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/repair.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/replay.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/replay.py"
+    ],
+    "gpqa-truncation-extension-20261129/code/gpqa-replay/score.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/score.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/inference.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/inference.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/prepare.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/prepare.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/run.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/run.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/serve_dprm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_dprm.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/serve_prm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_prm.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/gpqa-replay/generate.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/generate.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/gpqa-replay/pools.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/pools.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/gpqa-replay/repair.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/repair.py"
+    ],
+    "gpqa-truncation-repair-20261129/code/gpqa-replay/score.py": [
+      "04b5cd935f8f5c62f801741073eafa54bb1b4b07",
+      "experiments/general-ttc/gpqa-replay/score.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/code/collect.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-pro-1400-qwen14b/collect.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/code/host.sh": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-pro-1400-qwen14b/host.sh"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/code/prm_batch.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/agieval-transfer/prm_batch.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/inference.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/inference.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/prepare.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/prepare.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/replay_full_e2_ablation.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_full_e2_ablation.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/replay_reasc_expanded_budgets.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_reasc_expanded_budgets.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/replay_reasc_one_to_three.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_reasc_one_to_three.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/serve_dprm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_dprm.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/framework/serve_prm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_prm.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/publish_bundle/experiments/general-ttc/mmlu-pro-1400-qwen14b/collect.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-pro-1400-qwen14b/collect.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/publish_bundle/experiments/general-ttc/mmlu-pro-1400-qwen14b/host.sh": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-pro-1400-qwen14b/host.sh"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/publish_bundle/experiments/general-ttc/mmlu-pro-1400-qwen14b/prm_batch.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/agieval-transfer/prm_batch.py"
+    ],
+    "mmlu-pro-1400-qwen14b-20261203/publish_bundle/experiments/general-ttc/mmlu-pro-1400-qwen14b/replay.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-pro-1400-qwen14b/replay.py"
+    ],
+    "agieval-qwen14b-20261206/code/prm_batch.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/agieval-transfer/prm_batch.py"
+    ],
+    "agieval-qwen14b-20261206/code/host.sh": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-pro-1400-qwen14b/host.sh"
+    ],
+    "agieval-qwen14b-20261206/framework/inference.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/inference.py"
+    ],
+    "agieval-qwen14b-20261206/framework/prepare.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/prepare.py"
+    ],
+    "agieval-qwen14b-20261206/framework/replay_full_e2_ablation.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_full_e2_ablation.py"
+    ],
+    "agieval-qwen14b-20261206/framework/replay_reasc_expanded_budgets.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_reasc_expanded_budgets.py"
+    ],
+    "agieval-qwen14b-20261206/framework/replay_reasc_one_to_three.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_reasc_one_to_three.py"
+    ],
+    "agieval-qwen14b-20261206/framework/serve_dprm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_dprm.py"
+    ],
+    "agieval-qwen14b-20261206/framework/serve_prm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_prm.py"
+    ],
+    "bbh-qwen14b-20261206/code/dataset.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/bbh-transfer/dataset.py"
+    ],
+    "bbh-qwen14b-20261206/code/run.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/bbh-transfer/run.py"
+    ],
+    "bbh-qwen14b-20261206/framework/inference.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/inference.py"
+    ],
+    "bbh-qwen14b-20261206/framework/prepare.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/prepare.py"
+    ],
+    "bbh-qwen14b-20261206/framework/replay_full_e2_ablation.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_full_e2_ablation.py"
+    ],
+    "bbh-qwen14b-20261206/framework/replay_reasc_expanded_budgets.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_reasc_expanded_budgets.py"
+    ],
+    "bbh-qwen14b-20261206/framework/replay_reasc_one_to_three.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/mmlu-full-e2/replay_reasc_one_to_three.py"
+    ],
+    "bbh-qwen14b-20261206/framework/serve_dprm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_dprm.py"
+    ],
+    "bbh-qwen14b-20261206/framework/serve_prm.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/serve_prm.py"
+    ],
+    "bbh-qwen14b-20261206/shared/prm_batch.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/agieval-transfer/prm_batch.py"
+    ],
+    "bbh-qwen14b-20261206/shared/replay.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/agieval-transfer/replay.py"
+    ],
+    "bbh-qwen14b-20261206/shared/publish.py": [
+      "1222afe6f10a06dbc68de2dee1f84196bf7e5628",
+      "experiments/general-ttc/agieval-transfer/publish.py"
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+--- a/compare_repair.py
++++ b/compare_repair.py
+@@ -217,7 +217,7 @@
+         'python "$tool/repair.py" generate --model llama --baseline "$baseline" --output work/repair/checkpoints',
+         'python "$tool/repair.py" merge --baseline "$baseline" --checkpoints work/repair/checkpoints --output work/repair/merged',
+         'python "$tool/score.py" --scorer versa --models "$VERSA_MODELS" --pool-dir work/repair/merged --output-dir work/repair/scores --candidate-selection work/repair/merged/selection.json',
+-        'python "$tool/score.py" --scorer dprm --models "$DPRM_MODELS" --max-context 32768 --pool-dir work/repair/merged --output-dir work/repair/scores --candidate-selection work/repair/merged/selection.json',
++        'python "$tool/score.py" --scorer dprm --models "$DPRM_MODELS" --pool-dir work/repair/merged --output-dir work/repair/scores --candidate-selection work/repair/merged/selection.json',
+         'python "$tool/compare_repair.py" --baseline "$baseline" --run-dir work/repair --output work/repair/results',
+         fence, "",
+         "只复算已上传结果时，将 run-dir 指向本归档目录即可使用原始 PR #52 步分和新增步分离线回放。", "",
