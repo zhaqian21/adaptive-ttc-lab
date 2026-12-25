@@ -1,0 +1,286 @@
+{
+  "dprm": {
+    "metrics": {
+      "e1": {
+        "micro": 61.57,
+        "macro": 61.57,
+        "tokens": 762031,
+        "prm_calls": 0
+      },
+      "fixed10-vote": {
+        "micro": 65.71,
+        "macro": 65.71,
+        "tokens": 7604507,
+        "prm_calls": 0
+      },
+      "fixed10-mean": {
+        "micro": 69.0,
+        "macro": 69.0,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "fixed10-min": {
+        "micro": 69.71,
+        "macro": 69.71,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-min": {
+        "micro": 69.0,
+        "macro": 69.0,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-mean": {
+        "micro": 66.36,
+        "macro": 66.36,
+        "tokens": 14878461,
+        "prm_calls": 14000
+      },
+      "stop5-vote": {
+        "micro": 65.71,
+        "macro": 65.71,
+        "tokens": 5645690,
+        "prm_calls": 0
+      },
+      "stop5-mean": {
+        "micro": 69.36,
+        "macro": 69.36,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "stop5-min": {
+        "micro": 69.79,
+        "macro": 69.79,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-min": {
+        "micro": 68.93,
+        "macro": 68.93,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-mean": {
+        "micro": 66.36,
+        "macro": 66.36,
+        "tokens": 9224825,
+        "prm_calls": 5760
+      },
+      "equal-token-fixed-k": {
+        "micro": 69.0,
+        "macro": 69.0,
+        "tokens": 9227063,
+        "prm_calls": 8672
+      }
+    },
+    "mcnemar": {
+      "stop5-min vs stop5-vote": {
+        "diff": 4.08,
+        "p": 3.4738008828470755e-07,
+        "a_only": 91,
+        "b_only": 34
+      },
+      "stop5-min vs stop5-mean": {
+        "diff": 0.43,
+        "p": 0.4407990673425942,
+        "a_only": 24,
+        "b_only": 18
+      },
+      "stop5-min vs fixed10-min": {
+        "diff": 0.08,
+        "p": 1.0,
+        "a_only": 3,
+        "b_only": 2
+      },
+      "stop5-min vs equal-token-fixed-k": {
+        "diff": 0.79,
+        "p": 0.08953107893466954,
+        "a_only": 23,
+        "b_only": 12
+      },
+      "stop5-wvote-min vs stop5-min": {
+        "diff": -0.86,
+        "p": 0.14800580076020386,
+        "a_only": 23,
+        "b_only": 35
+      },
+      "stop5-wvote-min vs fixed10-min": {
+        "diff": -0.78,
+        "p": 0.20736789985685342,
+        "a_only": 26,
+        "b_only": 37
+      },
+      "stop5-wvote-min vs equal-token-fixed-k": {
+        "diff": -0.07,
+        "p": 0.999999999999995,
+        "a_only": 29,
+        "b_only": 30
+      },
+      "fixed10-wvote-min vs fixed10-min": {
+        "diff": -0.71,
+        "p": 0.25285439418810707,
+        "a_only": 26,
+        "b_only": 36
+      }
+    },
+    "decomp": {
+      "pass10_pct": 79.29,
+      "stop5_rate_pct": 58.86,
+      "stop5_acc_pct": 80.22,
+      "stop5_fp_cnt": 163,
+      "stop5_fp_pct": 11.64,
+      "hard_cnt": 576,
+      "hard_pass10_cnt": 438,
+      "hard_sel_loss_pct": {
+        "stop5-vote": 40.87,
+        "stop5-min": 27.85,
+        "stop5-mean": 29.22,
+        "stop5-wvote-min": 30.59,
+        "stop5-wvote-mean": 38.81
+      }
+    }
+  },
+  "versa": {
+    "metrics": {
+      "e1": {
+        "micro": 61.57,
+        "macro": 61.57,
+        "tokens": 762031,
+        "prm_calls": 0
+      },
+      "fixed10-vote": {
+        "micro": 65.71,
+        "macro": 65.71,
+        "tokens": 7604507,
+        "prm_calls": 0
+      },
+      "fixed10-mean": {
+        "micro": 68.79,
+        "macro": 68.79,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "fixed10-min": {
+        "micro": 68.36,
+        "macro": 68.36,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-min": {
+        "micro": 68.0,
+        "macro": 68.0,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "fixed10-wvote-mean": {
+        "micro": 65.93,
+        "macro": 65.93,
+        "tokens": 14544675,
+        "prm_calls": 14000
+      },
+      "stop5-vote": {
+        "micro": 65.71,
+        "macro": 65.71,
+        "tokens": 5645690,
+        "prm_calls": 0
+      },
+      "stop5-mean": {
+        "micro": 69.21,
+        "macro": 69.21,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "stop5-min": {
+        "micro": 68.64,
+        "macro": 68.64,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-min": {
+        "micro": 68.0,
+        "macro": 68.0,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "stop5-wvote-mean": {
+        "micro": 65.93,
+        "macro": 65.93,
+        "tokens": 9026382,
+        "prm_calls": 5760
+      },
+      "equal-token-fixed-k": {
+        "micro": 68.0,
+        "macro": 68.0,
+        "tokens": 9025773,
+        "prm_calls": 8680
+      }
+    },
+    "mcnemar": {
+      "stop5-min vs stop5-vote": {
+        "diff": 2.93,
+        "p": 0.00024421702449696107,
+        "a_only": 81,
+        "b_only": 40
+      },
+      "stop5-min vs stop5-mean": {
+        "diff": -0.57,
+        "p": 0.2558750795433294,
+        "a_only": 15,
+        "b_only": 23
+      },
+      "stop5-min vs fixed10-min": {
+        "diff": 0.28,
+        "p": 0.38769531250000044,
+        "a_only": 8,
+        "b_only": 4
+      },
+      "stop5-min vs equal-token-fixed-k": {
+        "diff": 0.64,
+        "p": 0.1995908669196068,
+        "a_only": 24,
+        "b_only": 15
+      },
+      "stop5-wvote-min vs stop5-min": {
+        "diff": -0.64,
+        "p": 0.3284320626971801,
+        "a_only": 29,
+        "b_only": 38
+      },
+      "stop5-wvote-min vs fixed10-min": {
+        "diff": -0.36,
+        "p": 0.6529643755164524,
+        "a_only": 37,
+        "b_only": 42
+      },
+      "stop5-wvote-min vs equal-token-fixed-k": {
+        "diff": 0.0,
+        "p": 1.0,
+        "a_only": 36,
+        "b_only": 36
+      },
+      "fixed10-wvote-min vs fixed10-min": {
+        "diff": -0.36,
+        "p": 0.6529643755164524,
+        "a_only": 37,
+        "b_only": 42
+      }
+    },
+    "decomp": {
+      "pass10_pct": 79.29,
+      "stop5_rate_pct": 58.86,
+      "stop5_acc_pct": 80.22,
+      "stop5_fp_cnt": 163,
+      "stop5_fp_pct": 11.64,
+      "hard_cnt": 576,
+      "hard_pass10_cnt": 438,
+      "hard_sel_loss_pct": {
+        "stop5-vote": 40.87,
+        "stop5-min": 31.51,
+        "stop5-mean": 29.68,
+        "stop5-wvote-min": 33.56,
+        "stop5-wvote-mean": 40.18
+      }
+    }
+  }
+}

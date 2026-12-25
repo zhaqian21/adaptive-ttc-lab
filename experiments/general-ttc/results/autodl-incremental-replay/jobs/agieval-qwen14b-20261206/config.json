@@ -1,0 +1,26 @@
+{
+  "question_sha256": "05d764a42f0f7eeda2fcd475037712aa1bea859bb8eb3d2f3956e882f14c7e8f",
+  "seed": 0,
+  "k": 10,
+  "batch_size": 48,
+  "generation": {
+    "max_tokens": 1024,
+    "max_model_len": 4096,
+    "max_num_batched_tokens": 8192,
+    "gpu_memory_utilization": 0.92,
+    "temperature": 0.7,
+    "top_p": 0.9,
+    "top_logprobs": 20,
+    "logprobs_mode": "raw_logprobs"
+  },
+  "generators": {
+    "qwen14b": {
+      "path": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next/Qwen2.5-14B-Instruct",
+      "repo": "Qwen/Qwen2.5-14B-Instruct"
+    }
+  },
+  "scorers": {
+    "dprm": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models-next",
+    "versa": "/root/autodl-tmp/adaptive-ttc-lab/general-ttc/models"
+  }
+}
